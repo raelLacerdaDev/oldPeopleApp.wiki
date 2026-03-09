@@ -28,20 +28,20 @@ Como usuário idoso, eu quero tirar uma foto do objeto que estou guardando e tam
 **Critérios de Aceite** <br>
 * O fluxo deve ser sequencial e intuitivo; 
 * Passo 1: Foto do objeto;
-* Passo 2: Foto do Local;
-* O aplicativo deve abrir a câmera na interface, contendo botões de captura expandidos.
+* Passo 2: Foto do Local; 
+* O aplicativo deve abrir a câmera na interface, contendo botões de captura expandidos. <br>
 **História de Usuário 2:**<br>
 Como um usuário que esquece onde deixou um item específico, eu quero ver uma lista de categorias visuais (ex: Chaves, Remédios, Documentos), para que eu encontre a foto do local sem ter que rolar por dezenas de fotos antigas.<br>
 **Critérios de Aceite:**<br>
 * Ao salvar, o app deve oferecer 3 ou 4 botões gigantes de categorias (ícones de Chave, Remédio, Óculos);
 * Na tela inicial, deve haver um filtro rápido por essas categorias;
-* A foto do Objeto deve ser o destaque principal na lista para identificação imediata.
+* A foto do Objeto deve ser o destaque principal na lista para identificação imediata. <br>
 **História de Usuário 3:** <br>
 Como uma usuária que tem medo de perder dados, eu quero receber um feedback visual claro de que a foto foi guardada, para que eu tenha tranquilidade e não precise tirar a foto várias vezes.<br>
 **Critérios de Aceite:**<br>
 * Após a segunda foto (local), exibir um Checkmark verde gigante em tela cheia;
 * Emitir um som curto e agradável de "sucesso";
-* Exibir o texto: "Tudo pronto! Guardamos para você".
+* Exibir o texto: "Tudo pronto! Guardamos para você". <br>
 **História de Usuário 4:** <br>
 Como um usuário que precisa encontrar um objeto perdido, eu quero abrir o aplicativo e ver imediatamente uma lista simples das minhas fotos, mesmo sem internet, para que eu não perca meu tempo esperando as imagens carregarem. <br>
 **Critérios de Aceite:** <br>
@@ -51,4 +51,4 @@ Como um usuário que precisa encontrar um objeto perdido, eu quero abrir o aplic
 Como um usuário com dificuldade tecnológica, eu uma tela inicial com apenas as funções essenciais para que eu não me perca em menus complicados. <br>
 **Critérios de Aceite:** <br>
 * A interface principal não deve possuir menus "Hambúrguer" ou abas ocultas;
-* Todas as ações primárias devem estar visíveis e explicitas por grandes ícones com texto de apoio.
+* Todas as ações primárias devem estar visíveis e explicitas por grandes ícones com texto de apoio. <br>
