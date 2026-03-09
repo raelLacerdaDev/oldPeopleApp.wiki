@@ -23,10 +23,10 @@ Consegue usar aplicativos, mas tem medo de "apertar o botão errado e apagar tud
 Precisa de um sistema que funcione como uma extensão da sua memória, oferecendo confiança e clareza de que a informação está salva de forma segura.
 
 # Histórias de Usuário
-**História de Usuário 1**
-Como usuário idoso, eu quero tirar uma foto do objeto que estou guardando e também do lugar onde eu o deixei, com as duas imagens ligadas vou lembrar visualmente onde guardei sem precisar digitar nada.
-**Critérios de Aceite**
-O fluxo deve ser sequencial e intuitivo;
-Passo 1: Foto do objeto;
-Passo 2: Foto do Local;
-O aplicativo deve abrir a câmera na interface, contendo botões de captura expandidos.
+**História de Usuário 1** <br>
+Como usuário idoso, eu quero tirar uma foto do objeto que estou guardando e também do lugar onde eu o deixei, com as duas imagens ligadas vou lembrar visualmente onde guardei sem precisar digitar nada. <br>
+**Critérios de Aceite** <br>
+* O fluxo deve ser sequencial e intuitivo; 
+* Passo 1: Foto do objeto;
+* Passo 2: Foto do Local;
+* O aplicativo deve abrir a câmera na interface, contendo botões de captura expandidos.
