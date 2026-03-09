@@ -1,5 +1,3 @@
-* User Stories
-
 # Personas 
 
 ## Seu Antônio (74 anos, Aposentado)
@@ -23,3 +21,5 @@ A sobrecarga de lembrar onde estão os itens essenciais gera picos de ansiedade 
 Consegue usar aplicativos, mas tem medo de "apertar o botão errado e apagar tudo".
 ### Objetivo
 Precisa de um sistema que funcione como uma extensão da sua memória, oferecendo confiança e clareza de que a informação está salva de forma segura.
+
+# Histórias de Usuário
