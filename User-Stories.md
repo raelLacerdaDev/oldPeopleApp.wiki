@@ -56,7 +56,7 @@ Como um usuário que precisa encontrar um objeto perdido, eu quero abrir o aplic
 * A tela inicial deve carregar instantaneamente, listando os registros do mais recente para o mais antigo em grandes "cards". <br>
 
 **História de Usuário 5:** <br>
-Como um usuário com dificuldade tecnológica, eu uma tela inicial com apenas as funções essenciais para que eu não me perca em menus complicados. <br>
+Como um usuário com dificuldade tecnológica, eu quero ter uma tela inicial com apenas as funções essenciais para que eu não me perca em menus complicados. <br>
 
 **Critérios de Aceite:** <br>
 * A interface principal não deve possuir menus "Hambúrguer" ou abas ocultas;
