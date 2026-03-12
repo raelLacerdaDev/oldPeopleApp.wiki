@@ -1,5 +1,3 @@
-* Requirements
-
 ## 1. Requisitos Funcionais
 
 **RF01** - Captura Pareada: O sistema deve obrigar o registro fotográfico em duas etapas sequenciais: primeiro acionando a câmera para a foto do objeto e, imediatamente após a confirmação, acionando a câmera para a foto do local. 
