@@ -5,3 +5,4 @@ Análise de valor de borda
 Tabela de decisão
 
 ## Página de modelagem para cada caso de teste, seguindo o modelo definido pelo grupo.
+Pelo menos dois testes de cada técica por integrante do grupo. 
