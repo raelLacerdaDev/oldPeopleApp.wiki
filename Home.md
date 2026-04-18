@@ -37,8 +37,8 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
 [Critérios de Aceitação (Acceptance Criteria)]: ./Acceptance-Criteria
 [Modelagem de Sistemas (Modeling)]: ./Modeling
 [Plano de Qualidade (Quality Plan)]: ./Quality-Plan
-[Modelagem de Casos de Teste (Test Case Modeling)]: ./Test Case Modeling
-[Modelo de Caso de Teste (Test Case Template)]: ./Test Case Template
+[Modelagem de Casos de Teste (Test Case Modeling)]: ./Test-Case-Modeling
+[Modelo de Caso de Teste (Test Case Template)]: ./Test-Case-Template
 [Análise e Controle de Risco de Produto (Product Risk Analysis and Control)]: ./Product-Risk-Analysis-and-Control
 [Controle de Risco (Risk Control)]: ./Risk-Control
 [Monitoramento: Rastreabilidade (Monitoring: Traceability)]: ./Monitoring:-Traceability
