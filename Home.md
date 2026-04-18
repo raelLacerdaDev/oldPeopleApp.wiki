@@ -17,11 +17,9 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
     *  [Regras de Negócio (Business Rules)]: As leis que regem como o aplicativo deve funcionar.
     *  [Critérios de Aceitação (Acceptance Criteria)]: O que cada funcionalidade precisa fazer para ser considerada concluída.
 
-* **Design e Modelagem:**
-    *  [Modelagem de Sistemas (Modeling)]: Diagramas de classe, banco de dados e fluxos do usuário.
-
 * **Qualidade e Testes:**
     *  [Plano de Qualidade (Quality Plan)]: Nossa estratégia para garantir que o app funcione sem erros.
+    *  [Modelagem de testes (Modeling)]: Caminho para visitar todos os testes
     *  [Modelagem de Casos de Teste (Test Case Modeling)]: Como estruturamos nossos cenários de teste.
     *  [Modelo de Caso de Teste (Test Case Template)]: O documento padronizado que usamos para documentar testes.
 
