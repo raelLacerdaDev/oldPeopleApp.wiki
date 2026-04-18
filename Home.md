@@ -19,7 +19,7 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
 
 * **Qualidade e Testes:**
     *  [Plano de Qualidade (Quality Plan)]: Nossa estratégia para garantir que o app funcione sem erros.
-    *  [Modelagem de testes (Modeling)]: Caminho para visitar todos os testes
+    *  [Modelagem de Testes (Modeling)]: Caminho para visitar todos os testes
     *  [Modelagem de Casos de Teste (Test Case Modeling)]: Como estruturamos nossos cenários de teste.
     *  [Modelo de Caso de Teste (Test Case Template)]: O documento padronizado que usamos para documentar testes.
 
@@ -33,7 +33,7 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
 [Requisitos do Sistema (Requirements)]: ./Requirements
 [Regras de Negócio (Business Rules)]: ./Business-Rules
 [Critérios de Aceitação (Acceptance Criteria)]: ./Acceptance-Criteria
-[Modelagem de Sistemas (Modeling)]: ./Modeling
+[Modelagem de Testes (Modeling)]: ./Modeling
 [Plano de Qualidade (Quality Plan)]: ./Quality-Plan
 [Modelagem de Casos de Teste (Test Case Modeling)]: ./Test-Case-Modeling
 [Modelo de Caso de Teste (Test Case Template)]: ./Test-Case-Template
