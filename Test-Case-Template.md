@@ -2,7 +2,7 @@
 
 Template que o grupo vai usar para documentar os casos de teste de aceite e de controle de falha.
 
-> Os casos de teste precisam ser criados usando pelo menos uma das três técnicas de caixa preta abaixo. Antes de preencher o template, escolha qual técnica faz mais sentido para o requisito que você está testando.
+> Os casos de teste precisam ser criados usando pelo menos uma das três técnicas de caixa preta que estão abaixo. Então antes de preencher o template, escolha qual técnica faz mais sentido para o requisito que você está testando.
 
 ---
 
