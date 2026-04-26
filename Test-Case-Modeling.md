@@ -1,5 +1,3 @@
-# Test case modeling
-
 > **Seção:** Qualidade e Testes | OldPeopleApp  
 > Casos de teste de aceite e controle de falha modelados com técnicas de caixa preta: partição de equivalência (EP), análise de valor de borda (BVA) e tabela de decisão (DT).
 
