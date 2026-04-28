@@ -14,7 +14,7 @@
 
 ---
 
-## MARCOS ANDRÉ BARROS MENESES — TC-001 a TC-006
+## TC-001 a TC-006
 
 ### Partição de equivalência — RF07 (Limite de armazenamento)
 
@@ -145,7 +145,7 @@
 
 ---
 
-## ARTHUR FERREIRA MENDES — TC-007 a TC-012
+## TC-007 a TC-012
 
 ### Partição de equivalência — RF03 e RNF06 (Listagem e desempenho)
 
@@ -267,7 +267,7 @@
 
 ---
 
-## DANIELA SILVA VALADARES CARVALHO — TC-013 a TC-018
+## TC-013 a TC-018
 
 ### Partição de equivalência — RNF07 (Qualidade mínima de foto)
 
@@ -389,7 +389,7 @@
 
 ---
 
-## GUSTAVO JESUS DE SOUZA — TC-019 a TC-024
+## TC-019 a TC-024
 
 ### Partição de equivalência — RNF01 / BR-01 (Operação offline)
 
@@ -507,7 +507,7 @@
 
 ---
 
-## ISRAEL LACERDA GOMES SANTOS — TC-025 a TC-030
+## TC-025 a TC-030
 
 ### Partição de equivalência — RNF02 e RNF03 (Acessibilidade visual e motora)
 
