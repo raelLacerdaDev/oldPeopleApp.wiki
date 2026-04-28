@@ -6,22 +6,26 @@ Este plano define os atributos de qualidade relevantes para o **oldPeopleApp** �
 
 ---
 
-## 1. Índice Pretendido para os Atributos de Qualidade Relevantes
+## 1. Índice Pretendido para os Atributos de Qualidade
 
-O índice é calculado em escala de **0 a 100%** por atributo (média ponderada das subcaracterísticas mensuráveis).  
+Os atributos de qualidade são avaliados com base nas suas **subcaracterísticas mensuráveis**, conforme o modelo da :contentReference[oaicite:1]{index=1}.
+
+O índice de cada atributo é calculado como a **média ponderada das suas subcaracterísticas**.  
+O índice geral do sistema é obtido pela soma ponderada dos atributos.
+
 **Meta geral do projeto**: ≥ **85%** de conformidade agregada.
 
-| Atributo de Qualidade (ISO 25010) | Subcaracterísticas Prioritárias                          | Índice Pretendido | Peso no Índice Geral |
-|-----------------------------------|-----------------------------------------------------------|-------------------|----------------------|
-| Usabilidade                      | Accessibility, Operability, User Error Protection, Learnability | 95%              | 35%                 |
-| Functional Suitability           | Functional Completeness, Functional Correctness, Functional Appropriateness | 90%              | 20%                 |
-| Performance Efficiency           | Time Behaviour, Resource Utilization                     | 90%              | 15%                 |
-| Reliability                      | Availability, Recoverability, Fault Tolerance            | 85%              | 10%                 |
-| Security                         | Confidentiality, Integrity                               | 95%              | 10%                 |
-| Maintainability                  | Modifiability, Testability                               | 80%              | 5%                  |
-| Portability                      | Adaptability, Installability                             | 85%              | 5%                  |
+| Atributo de Qualidade | Subcaracterísticas Avaliadas                                                                 | Peso no Índice Geral |
+|----------------------|----------------------------------------------------------------------------------------------|----------------------|
+| Usabilidade          | Accessibility, Operability, User Error Protection, Learnability                              | 35%                 |
+| Adequação Funcional  | Functional Completeness, Functional Correctness                                               | 20%                 |
+| Eficiência de Desempenho | Time Behaviour, Resource Utilization                                                      | 15%                 |
+| Confiabilidade       | Recoverability, Fault Tolerance                                                               | 10%                 |
+| Segurança            | Confidentiality                                                                              | 10%                 |
+| Manutenibilidade     | Modifiability, Testability                                                                    | 5%                  |
+| Portabilidade        | Installability                                                                                | 5%                  |
 
-**Índice Geral Pretendido**: ≥ **85%** (média ponderada).
+**Índice Geral Pretendido**: ≥ **85%**
 
 ---
 
@@ -54,28 +58,83 @@ Selecionados com base no escopo (foco em idosos, operação offline, acessibilid
 
 ---
 
-## 3. Metas Quantitativas / Critérios Mensuráveis por Atributo
+## 3. Metas Quantitativas por Subcaracterística de Qualidade
 
-- **Usabilidade**  
-  SUS score ≥ **80**; 100% conformidade WCAG AA; tempo médio para registrar objeto ≤ **60s** (BR-17); taxa de erro ≤ **10%**.
+As metas abaixo estão definidas no nível das **subcaracterísticas** do modelo de qualidade da :contentReference[oaicite:0]{index=0}, por serem diretamente mensuráveis. As características (ex.: Usabilidade, Confiabilidade) são utilizadas como agrupadores.
 
-- **Functional Suitability**  
-  100% das User Stories implementadas e aceitas; **0%** de registros incompletos (BR-09); cobertura funcional 100% via testes manuais.
+### Usabilidade
 
-- **Performance Efficiency**  
-  Tempo de listagem ≤ **3s**; uso de memória ≤ **50MB** (com 100 pares); tempo de captura/refazer ≤ **10s**.
+- **Acessibilidade (Accessibility)**  
+  - Taxa de conformidade WCAG AA = **100%** (contraste e alvos de toque)  
+  - Tamanho mínimo de tipografia ≥ **18pt**
 
-- **Reliability**  
-  100% de pares preservados após 10 fechamentos/força-quit; recuperação após crash ≤ **5s**.
+- **Operabilidade (Operability)**  
+  - Taxa de sucesso na execução do fluxo principal ≥ **90%**
 
-- **Security**  
-  **0%** de dados enviados externamente (verificado por Wireshark); todas exclusões com confirmação dupla (BR-03).
+- **Proteção contra Erros do Usuário (User Error Protection)**  
+  - Taxa de erro do usuário ≤ **10%**  
+  - Taxa de exclusões com confirmação dupla = **100%** (BR-03)
 
-- **Maintainability**  
-  Tempo para adicionar nova categoria ≤ **2h**; ≥ **80%** de cobertura de testes unitários.
+- **Capacidade de Aprendizado (Learnability)**  
+  - SUS (System Usability Scale) ≥ **80**  
+  - Tempo para registro de objeto ≤ **60 segundos** (BR-17)  
+  - Tempo para execução do primeiro fluxo sem auxílio ≤ **2 minutos**
 
-- **Portability**  
-  Instalação e execução sem erro em Android 10+ e iOS 14+ (testado em ≥ **3** dispositivos).
+---
+
+### Adequação Funcional (Functional Suitability)
+
+- **Completude Funcional (Functional Completeness)**  
+  - Taxa de implementação de User Stories = **100%** (conforme Documento de Visão)
+
+- **Correção Funcional (Functional Correctness)**  
+  - Taxa de registros incompletos ou órfãos = **0%** (BR-09)
+
+---
+
+### Eficiência de Desempenho (Performance Efficiency)
+
+- **Comportamento em Relação ao Tempo (Time Behaviour)**  
+  - Tempo de carregamento da listagem ≤ **3 segundos**  
+  - Tempo de captura/refazer ≤ **10 segundos**
+
+- **Utilização de Recursos (Resource Utilization)**  
+  - Uso de memória RAM ≤ **50 MB** (com até 100 pares de fotos — BR-12)
+
+---
+
+### Confiabilidade (Reliability)
+
+- **Recuperabilidade (Recoverability)**  
+  - Taxa de preservação de pares de fotos após fechamento forçado = **100%** (em 10 ciclos)
+
+- **Tolerância a Falhas (Fault Tolerance)**  
+  - Tempo de recuperação após falha (crash) ≤ **5 segundos**
+
+---
+
+### Segurança (Security)
+
+- **Confidencialidade (Confidentiality)**  
+  - Volume de dados enviados externamente = **0%** (BR-16)
+
+---
+
+### Manutenibilidade (Maintainability)
+
+- **Modificabilidade (Modifiability)**  
+  - Tempo médio para adição de nova categoria ≤ **2 horas**
+
+- **Testabilidade (Testability)**  
+  - Cobertura de testes unitários ≥ **80%** (lógica de persistência local)
+
+---
+
+### Portabilidade (Portability)
+
+- **Instalabilidade (Installability)**  
+  - Taxa de sucesso na instalação e execução = **100%**  
+  - Dispositivos alvo: Android 10+ e iOS 14+
 
 ---
 
@@ -115,13 +174,44 @@ Selecionados com base no escopo (foco em idosos, operação offline, acessibilid
 
 ## 5. Descrição das Métricas Utilizadas
 
-- **Usabilidade**: SUS questionnaire (10 perguntas); % conformidade WCAG (contrast ratio, touch target size); tempo de tarefa (cronometrado); taxa de erro (erros de navegação/captura).  
-- **Functional Suitability**: % User Stories cobertas; % fluxos pareados completos; % casos de teste passados.  
-- **Performance Efficiency**: Tempo de resposta (cronômetro); uso CPU/memória (Android Profiler / Xcode Instruments); throughput de listagem.  
-- **Reliability**: % recuperação bem-sucedida em 20 ciclos de crash; taxa de falha em 100 execuções.  
-- **Security**: % vazamentos detectados (network inspection); % confirmações duplas aplicadas.  
-- **Maintainability**: Tempo de modificação (horas); % cobertura de testes.  
-- **Portability**: % dispositivos testados sem erro.
+- **Acessibilidade**:  
+  Percentual de conformidade com diretrizes WCAG (razão de contraste, tamanho de alvos de toque em dp).
+
+- **Operabilidade**:  
+  Taxa de sucesso na execução do fluxo principal; tempo de execução da tarefa (cronometrado).
+
+- **Proteção contra Erros do Usuário**:  
+  Taxa de erro em tarefas; frequência de acionamento de confirmações.
+
+- **Capacidade de Aprendizado**:  
+  Resultado do questionário SUS (10 perguntas); tempo para execução sem auxílio.
+
+- **Completude Funcional**:  
+  Percentual de User Stories implementadas em relação ao planejado.
+
+- **Correção Funcional**:  
+  Percentual de registros válidos no banco local; taxa de casos de teste aprovados.
+
+- **Comportamento em Relação ao Tempo**:  
+  Tempo de resposta da interface (cronômetro / profiler).
+
+- **Utilização de Recursos**:  
+  Monitoramento de uso de CPU e memória (Android Profiler / Xcode Instruments).
+
+- **Recuperabilidade**:  
+  Percentual de integridade dos dados após interrupções forçadas.
+
+- **Confidencialidade**:  
+  Volume de tráfego de saída detectado (inspeção de rede / Wireshark).
+
+- **Modificabilidade**:  
+  Tempo técnico necessário para implementação de alterações (horas).
+
+- **Testabilidade**:  
+  Percentual de cobertura de código por testes automatizados.
+
+- **Instalabilidade**:  
+  Taxa de sucesso na instalação do aplicativo (.apk / .ipa) em diferentes dispositivos.
 
 ---
 
