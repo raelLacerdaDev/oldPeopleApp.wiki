@@ -1,7 +1,15 @@
-Modelar casos de teste para o testes de aceite e testes de controle de falha, uilizando as seguintes técnicas de teste de caixa preta:
+# Modelagem de Casos de Teste
 
-Partição de equivalência
-Análise de valor de borda
-Tabela de decisão
+Esta página reúne os links para os casos de teste modelados do sistema **oldPeopleApp**, incluindo testes de aceite e controle de falha, utilizando técnicas de caixa preta.
 
-## Página, contendo o link para as páginas filhas que documentam cada caso de teste individualmente
+## Casos de Teste
+
+- [Casos de Teste TC-001 a TC-006](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#marcos-andré-barros-meneses--tc-001-a-tc-006)
+
+- [Casos de Teste TC-007 a TC-012](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#arthur-ferreira-mendes--tc-007-a-tc-012)
+
+- [Casos de Teste TC-013 a TC-018](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#daniela-silva-valadares-carvalho--tc-013-a-tc-018)
+
+- [Casos de Teste TC-019 a TC-024](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#gustavo-jesus-de-souza--tc-019-a-tc-024)
+
+- [Casos de Teste TC-025 a TC-030](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#israel-lacerda-gomes-santos--tc-025-a-tc-030)
