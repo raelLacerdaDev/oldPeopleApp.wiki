@@ -1,8 +1,19 @@
-Elaborar uma análise FMEA identificando possíveis modos de falha de produto, desconsiderando aspectos de processo, gestão ou operação.
 
-### Tabela FMEA: planilha com o detalhamento da análise (funções, modos de falha, efeitos, causas, Severidade, Ocorrência, Detecção, RPN e ações)
-### Matriz FMEA: representação gráfica dos riscos (ex: Severidade × Ocorrência), construída a partir da tabela
-Pelo menos 5 modos de falha por integrante do grupo. 
+## Tabela FMEA
+
+A análise FMEA foi elaborada com o objetivo de identificar, avaliar e priorizar os possíveis modos de falha do produto, considerando exclusivamente aspectos técnicos do aplicativo.
+
+Para cada modo de falha, foram definidos:
+
+- **Função:** parte do sistema onde a falha ocorre  
+- **Modo de falha:** descrição do problema  
+- **Efeito:** impacto para o usuário  
+- **Causa:** origem provável da falha  
+- **Severidade (S):** impacto do efeito (1–10)  
+- **Ocorrência (O):** frequência estimada (1–10)  
+- **Detecção (D):** capacidade de identificar a falha antes do usuário (1–10)  
+- **RPN (Risk Priority Number):** S × O × D  
+- **Ação:** estratégia de mitigação baseada em testes  
 
 | **Função** | **Modo de Falha** | **Efeito** | **Causas** | **S** | **O** | **D** | **RPN** | **Ação** |
 |---|---|---|---|---|---|---|---|---|
@@ -31,3 +42,22 @@ Pelo menos 5 modos de falha por integrante do grupo.
 | Dados inconsistentes | DB e imagens divergentes | Erros na visualização | Falta de integridade | 8 | 3 | 4 | **96** | Testes de consistência |
 | Crash pós-captura | App fecha após foto | Perda de fluxo | Erro processamento imagem | 9 | 3 | 3 | **81** | Testes de estabilidade |
 | Inicialização lenta | App demora abrir | Frustração | Carregamento pesado | 6 | 5 | 3 | 90 | Lazy loading |
+
+## Matriz FMEA
+
+A matriz FMEA foi construída a partir dos valores de Severidade (S), Ocorrência (O) e RPN obtidos na tabela, com o objetivo de visualizar a distribuição e criticidade dos modos de falha identificados.
+
+O gráfico utiliza:
+
+- **Eixo X:** Ocorrência (frequência da falha)  
+- **Eixo Y:** RPN (Risk Priority Number)  
+- **Cores:** classificação do nível de risco  
+
+Classificação adotada:
+
+- Verde **Baixo risco:** RPN < 70  
+- Amarelo **Médio risco:** 70 ≤ RPN ≤ 100  
+- Vermelho **Alto risco:** RPN > 100  
+
+
+<img width="638" height="371" alt="Distribuição dos Modos de Falha por Ocorrência e RPN" src="https://github.com/user-attachments/assets/a3566dab-6101-4563-ba64-a1a01ba3726c" />
