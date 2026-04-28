@@ -14,7 +14,7 @@ Todos os casos de teste seguem um padrão definido pelo grupo, disponível em:
 
 - [Casos de Teste TC-001 a TC-006](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#tc-001-a-tc-006)
 
-- [Casos de Teste TC-007 a TC-012](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#-tc-007-a-tc-012)
+- [Casos de Teste TC-007 a TC-012](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#tc-007-a-tc-012)
 
 - [Casos de Teste TC-013 a TC-018](https://github.com/raelLacerdaDev/oldPeopleApp/wiki/Test-Case-Modeling#tc-013-a-tc-018)
 
