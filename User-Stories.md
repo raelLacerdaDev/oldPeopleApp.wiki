@@ -55,7 +55,7 @@ Como **Antônio**, eu quero ter uma tela inicial com apenas as funções essenci
   * Todas as ações primárias devem estar visíveis e explícitas por grandes ícones com texto de apoio.
 
 **HU06 - Auxílio do Cuidador**
-Como **Mariana (Cuidadora)**, eu quero pegar o celular do meu pai e conseguir navegar pela lista e pelos filtros do aplicativo instantaneamente, para que eu possa ajudá-lo a encontrar um remédio ou chave perdida quando ele estiver em crise de ansiedade.
+Como **Mariana (Cuidadora)**, eu quero pegar o celular do meu pai e conseguir navegar pela lista e pelos filtros do aplicativo instantaneamente, para que eu possa ajudá-lo a encontrar um remédio ou chave perdida quando ele necessitar.
 * **Critérios de Aceite:**
   * O sistema não deve exigir senhas extras ou bloqueios complexos para acessar a listagem inicial, permitindo que a filha acesse rapidamente ao desbloquear o celular do pai.
   * O padrão de navegação e as categorias devem ser universais e legíveis o suficiente para que um terceiro sem treinamento prévio entenda o que cada card significa.
