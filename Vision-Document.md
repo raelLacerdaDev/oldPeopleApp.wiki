@@ -10,10 +10,11 @@ Desenvolver um aplicativo móvel com interface de alta acessibilidade voltado pa
 
 ---
 
-## Objetivos Específicos
-* **Mapear as diretrizes de acessibilidade** (cognitiva e motora) necessárias para interfaces móveis voltadas ao público idoso, definindo padrões ideais de tipografia, contraste de cores e feedback visual.
-* **Prototipar a interface de usuário (UI)**, com foco em uma navegação simplificada e alvos de toque expandidos.
-* **Implementar o fluxo de captura de imagens**, desenvolvendo a lógica para o registro fotográfico sequencial e pareado (foto do objeto + foto do local).
-* **Estruturar o armazenamento local** no dispositivo, aplicando estruturas de dados eficientes para salvar e listar os pares de fotos rapidamente e de forma offline.
-* **Validar a usabilidade do aplicativo** através de testes práticos com usuários reais, iterando a interface com base nos resultados.
+### Objetivos Específicos
+
+* **Disponibilizar** um fluxo de captura fotográfica em duas etapas sequenciais obrigatórias, garantindo o registro claro do objeto e do seu respectivo local de armazenamento.
+* **Garantir** a autonomia e privacidade do usuário através do armazenamento de dados de forma estritamente local, permitindo o funcionamento pleno do aplicativo sem a necessidade de conexão com a internet.
+* **Organizar e exibir** os itens guardados em uma listagem cronológica de rápido carregamento, oferecendo opções de categorização (por atributos visuais, texto ou áudio) e filtros para facilitar a localização ágil dos objetos.
+* **Apresentar** uma interface gráfica de alta acessibilidade motora e cognitiva, estruturada em no máximo três telas principais, utilizando áreas de toque expandidas, alto contraste e ausência de jargões técnicos.
+* **Fornecer** mecanismos de segurança e feedback amigáveis, emitindo confirmações claras (visuais, sonoras e vibratórias) de sucesso e exigindo dupla verificação para a exclusão de registros e gerenciamento do limite de espaço do dispositivo.
 
