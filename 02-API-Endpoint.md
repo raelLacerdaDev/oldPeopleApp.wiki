@@ -11,28 +11,32 @@ URL Params: id (string) — ID único do registro.
 
 Query Params: confirmar (boolean) — true para apagar definitivamente; false ou ausente para apenas iniciar o fluxo de tela.
 
-`JSON
+
+```JSON
 {
   "status": "sucesso",
   "mensagem": "Janela de diálogo ativa. Aguardando dupla confirmação.",
   "idRegistro": "reg_12345",
   "estado": "aguardando_confirmacao"
-}` <br>
+}
+```
 **200 OK — Primeira Etapa: Aguardando Confirmação**
 
-JSON
+```JSON
 {
   "status": "sucesso",
   "mensagem": "Dados apagados definitivamente do armazenamento interno.",
   "idRegistro": "reg_12345",
   "estado": "excluido"
-} <br>
+}
+```
 **200 OK — Segunda Etapa: Excluído com Sucesso**
 
-JSON
+```JSON
 {
   "status": "erro",
   "mensagem": "O registro solicitado não existe ou já foi apagado.",
   "codigoErro": "REGISTRO_NAO_ENCONTRADO"
-} <br>
+} 
+```
 **404 Not Found — Registro Não Encontrado**
