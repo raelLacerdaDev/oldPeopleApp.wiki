@@ -76,18 +76,6 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
    *  [09 Modelagem de Interface]: Nona modelagem de Interface.
    *  [10 Modelagem de Interface]: Décima modelagem de Interface.
 
-* **Endpoint dos Testes de Interface:**
-   *  [01 Endpoint de Interface]: Primeiro Endpoint de Interface.
-   *  [02 Endpoint de Interface]: Segundo Endpoint de Interface.
-   *  [03 Endpoint de Interface]: Terceiro Endpoint de Interface.
-   *  [04 Endpoint de Interface]: Quarto Endpoint de Interface.
-   *  [05 Endpoint de Interface]: Quinto Endpoint de Interface.
-   *  [06 Endpoint de Interface]: Sexto Endpoint de Interface.
-   *  [07 Endpoint de Interface]: Sétimo Endpoint de Interface.
-   *  [08 Endpoint de Interface]: Oitavo Endpoint de Interface.
-   *  [09 Endpoint de Interface]: Nono Endpoint de Interface.
-   *  [10 Endpoint de Interface]: Décimo Endpoint de Interface.
-
 * **Implementação dos Testes de Interface:**
    *  [01 Implementação de Interface]: Primeira Implementação de Interface.
    *  [02 Implementação de Interface]: Segunda Implementação de Interface.
@@ -120,8 +108,6 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
 [02 Implementação de API]: ./02-API-Postman-Test
 [01 Modelagem de Interface]: ./01-INTERFACE-Test-Modeling
 [02 Modelagem de Interface]: ./02-INTERFACE-Test-Modeling
-[01 Endpoint de Interface]: ./
-[02 Endpoint de Interface]: ./
 [01 Implementação de Interface]: ./01-INTERFACE-Scripts
 [02 Implementação de Interface]: ./02-INTERFACE-Scripts
 
