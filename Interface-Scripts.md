@@ -1,1 +1,0 @@
-scripts que implementam esse teste de interface de usuário.
