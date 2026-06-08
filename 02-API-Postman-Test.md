@@ -1,6 +1,6 @@
 URL do Teste Local: `http://localhost:8080/registros/reg_12345`
 
-Configuração dos Casos de Teste na aba "Tests"
+### Configuração dos Casos de Teste na aba "Tests"
 ```JavaScript
 // Validar primeira etapa da exclusão
 if (pm.response.code === 200 && pm.response.json().estado === "aguardando_confirmacao") {
