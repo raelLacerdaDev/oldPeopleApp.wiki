@@ -20,41 +20,45 @@ P4 | Registro sem Mídias | Envio dos metadados sem nenhuma das imagens anexadas
 
 ### Casos de Teste (CT)
 CT01 — Partição P1: Registro Completo (Sucesso)
-`JSON
+```JSON
 {
   "categoria": "Remédios",
   "fotoObjeto": "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
   "fotoLocal": "data:image/jpeg;base64,/4Y2FhZ2N0..."
-}`
+}
+```
 
 Resultado esperado: _201 Created_ - Registro salvo com sucesso.
 
 CT02 — Partição P2: Ausência da Foto do Objeto
-`JSON
+```JSON
 {
   "categoria": "Remédios",
   "fotoObjeto": null,
   "fotoLocal": "data:image/jpeg;base64,/4Y2FhZ2N0..."
-}`
+}
+```
 
 Resultado esperado: _400 Bad Request_ - Mensagem: "A foto do objeto é obrigatória."
 
 CT03 — Partição P3: Ausência da Foto do Local
-`JSON
+```JSON
 {
   "categoria": "Remédios",
   "fotoObjeto": "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
   "fotoLocal": ""
-}`
+}
+```
 
 Resultado esperado: _400 Bad Request_ - Mensagem: "A foto do local é obrigatória."
 
 CT04 — Partição P4: Registro sem Mídias
-`JSON 
+```JSON 
 {
   "categoria": "Chaves",
   "fotoObjeto": null,
   "fotoLocal": null
-}`
+}
+```
 
 Resultado esperado: _400 Bad Request_ - Mensagem: "O par de fotos não foi enviado."
