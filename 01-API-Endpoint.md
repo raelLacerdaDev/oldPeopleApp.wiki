@@ -9,17 +9,15 @@ Responsável por salvar o par sequencial de fotos (Objeto + Local) no banco de d
 Requisição
 Headers: Content-Type: application/json
 
-### Body (JSON):
-
-`JSON 
+```json
 {
   "categoria": "string",
   "fotoObjeto": "string (base64)",
   "fotoLocal": "string (base64)"
-}` <br>
+}
+```
 
-
-`JSON
+```json
 {
   "status": "sucesso",
   "mensagem": "Registro salvo com sucesso",
@@ -27,21 +25,24 @@ Headers: Content-Type: application/json
     "idRegistro": "reg_98765",
     "timestamp": "2026-06-01T20:30:00Z"
   }
-}` <br>
+}
+``` 
 **201 Created — Registro salvo com sucesso**
 
-`JSON
+```JSON
 {
   "status": "erro",
   "mensagem": "A foto do objeto é obrigatória",
   "codigoErro": "FOTO_OBJETO_AUSENTE"
-}` <br>
+}
+```
 **400 Bad Request — Erro de validação (Foto do Objeto Ausente)**
 
-`JSON
+```JSON
 {
   "status": "erro", 
    "mensagem": "A foto do local é obrigatória",
   "codigoErro": "FOTO_LOCAL_AUSENTE"
-}` <br>
+}
+```
 **400 Bad Request — Erro de validação (Foto do Local Ausente)**
