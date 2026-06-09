@@ -1,18 +1,19 @@
-```md
 # Endpoint
+
 Método: `GET`
 
-`Caminho: /registros?categoria={categoria}`
+Caminho: `/registros?categoria={categoria}`
 
-Descrição
+Descrição  
 Responsável por filtrar os registros salvos no dispositivo com base na categoria informada pelo usuário, retornando apenas os itens correspondentes.
 
-Requisição
+Requisição  
 Headers: `Content-Type: application/json`
 
-Query Params: categoria (string) — Categoria usada para filtrar os registros salvos.
+Exemplo de chamada:
+```http
+GET /registros?categoria=Remédios
 
-```JSON
 {
   "status": "sucesso",
   "mensagem": "Registros filtrados com sucesso",
