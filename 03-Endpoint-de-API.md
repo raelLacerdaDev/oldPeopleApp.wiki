@@ -13,7 +13,7 @@ Headers: `Content-Type: application/json`
 Exemplo de chamada:
 ```http
 GET /registros
-```JSON
+
 {
   "status": "sucesso",
   "mensagem": "Registros listados com sucesso",
@@ -34,7 +34,7 @@ GET /registros
     }
   ]
 }
-```
+
 200 OK — Registros listados com sucesso
 
 {
