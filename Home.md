@@ -148,5 +148,57 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
 [04 Modelagem de Interface]: ./04-INTERFACE-Test-Modeling
 [03 Implementação de Interface]: ./03-INTERFACE-Scripts
 [04 Implementação de Interface]: ./04-INTERFACE-Scripts
+[05 Modelagem de API]: ./05-API-Test-Modeling
+[06 Modelagem de API]: ./06-API-Test-Modeling
+[07 Modelagem de API]: ./07-API-Test-Modeling
+[08 Modelagem de API]: ./08-API-Test-Modeling
+[09 Modelagem de API]: ./09-API-Test-Modeling
+[10 Modelagem de API]: ./10-API-Test-Modeling
+
+[05 Endpoint de API]: ./05-API-Endpoint
+[06 Endpoint de API]: ./06-API-Endpoint
+[07 Endpoint de API]: ./07-API-Endpoint
+[08 Endpoint de API]: ./08-API-Endpoint
+[09 Endpoint de API]: ./09-API-Endpoint
+[10 Endpoint de API]: ./10-API-Endpoint
+
+[05 Implementação de API]: ./05-API-Postman-Test
+[06 Implementação de API]: ./06-API-Postman-Test
+[07 Implementação de API]: ./07-API-Postman-Test
+[08 Implementação de API]: ./08-API-Postman-Test
+[09 Implementação de API]: ./09-API-Postman-Test
+[10 Implementação de API]: ./10-API-Postman-Test
+
+[03 Relatório de API]: ./03-API-Test-Report
+[04 Relatório de API]: ./04-API-Test-Report
+[05 Relatório de API]: ./05-API-Test-Report
+[06 Relatório de API]: ./06-API-Test-Report
+[07 Relatório de API]: ./07-API-Test-Report
+[08 Relatório de API]: ./08-API-Test-Report
+[09 Relatório de API]: ./09-API-Test-Report
+[10 Relatório de API]: ./10-API-Test-Report
+
+[05 Modelagem de Interface]: ./05-INTERFACE-Test-Modeling
+[06 Modelagem de Interface]: ./06-INTERFACE-Test-Modeling
+[07 Modelagem de Interface]: ./07-INTERFACE-Test-Modeling
+[08 Modelagem de Interface]: ./08-INTERFACE-Test-Modeling
+[09 Modelagem de Interface]: ./09-INTERFACE-Test-Modeling
+[10 Modelagem de Interface]: ./10-INTERFACE-Test-Modeling
+
+[05 Implementação de Interface]: ./05-INTERFACE-Scripts
+[06 Implementação de Interface]: ./06-INTERFACE-Scripts
+[07 Implementação de Interface]: ./07-INTERFACE-Scripts
+[08 Implementação de Interface]: ./08-INTERFACE-Scripts
+[09 Implementação de Interface]: ./09-INTERFACE-Scripts
+[10 Implementação de Interface]: ./10-INTERFACE-Scripts
+
+[03 Relatório de Interface]: ./03-INTERFACE-Test-Report
+[04 Relatório de Interface]: ./04-INTERFACE-Test-Report
+[05 Relatório de Interface]: ./05-INTERFACE-Test-Report
+[06 Relatório de Interface]: ./06-INTERFACE-Test-Report
+[07 Relatório de Interface]: ./07-INTERFACE-Test-Report
+[08 Relatório de Interface]: ./08-INTERFACE-Test-Report
+[09 Relatório de Interface]: ./09-INTERFACE-Test-Report
+[10 Relatório de Interface]: ./10-INTERFACE-Test-Report
 
 [Issue]: ../issues
