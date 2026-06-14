@@ -64,6 +64,18 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
    *  [09 Implementação de API]: Nona Implementação de API.
    *  [10 Implementação de API]: Décima Implementação de API.
 
+* **Amostra dos relatórios de API:**
+   *  [01 Relatório de API]: Primeiro Relatório de API.
+   *  [02 Relatório de API]: Segundo Relatório de API.
+   *  [03 Relatório de API]: Terceiro Relatório de API.
+   *  [04 Relatório de API]: Quarto Relatório de API.
+   *  [05 Relatório de API]: Quinto Relatório de API.
+   *  [06 Relatório de API]: Sexto Relatório de API.
+   *  [07 Relatório de API]: Sétimo Relatório de API.
+   *  [08 Relatório de API]: Oitavo Relatório de API.
+   *  [09 Relatório de API]: Nono Relatório de API.
+   *  [10 Relatório de API]: Décimo Relatório de API.
+
 * **Modelagem dos Testes de Interface:**
    *  [01 Modelagem de Interface]: Primeira modelagem de Interface.
    *  [02 Modelagem de Interface]: Segunda modelagem de Interface.
@@ -88,6 +100,18 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
    *  [09 Implementação de Interface]: Nona Implementação de Interface.
    *  [10 Implementação de Interface]: Décima Implementação de Interface.
 
+* **Amostra dos relatórios de Interface:**
+   *  [01 Relatório de Interface]: Primeiro Relatório de Interface.
+   *  [02 Relatório de Interface]: Segundo Relatório de Interface.
+   *  [03 Relatório de Interface]: Terceiro Relatório de Interface.
+   *  [04 Relatório de Interface]: Quarto Relatório de Interface.
+   *  [05 Relatório de Interface]: Quinto Relatório de Interface.
+   *  [06 Relatório de Interface]: Sexto Relatório de Interface.
+   *  [07 Relatório de Interface]: Sétimo Relatório de Interface.
+   *  [08 Relatório de Interface]: Oitavo Relatório de Interface.
+   *  [09 Relatório de Interface]: Nono Relatório de Interface.
+   *  [10 Relatório de Interface]: Décimo Relatório de Interface.
+
 [Visão do Produto (Vision Document)]: ./Vision-Document
 [Histórias de Usuário (User Stories)]: ./User-Stories
 [Requisitos do Sistema (Requirements)]: ./Requirements
@@ -106,10 +130,14 @@ Navegue pelas seções abaixo para entender todos os aspectos do projeto, desde 
 [02 Endpoint de API]: ./02-API-Endpoint
 [01 Implementação de API]: ./01-API-Postman-Test
 [02 Implementação de API]: ./02-API-Postman-Test
+[01 Relatório de API]: ./01-API-Report-Test
+[02 Relatório de API]: ./02-API-Report-Test
 [01 Modelagem de Interface]: ./01-INTERFACE-Test-Modeling
 [02 Modelagem de Interface]: ./02-INTERFACE-Test-Modeling
 [01 Implementação de Interface]: ./01-INTERFACE-Scripts
 [02 Implementação de Interface]: ./02-INTERFACE-Scripts
+[01 Relatório de Interface]: ./01-INTERFACE-Report-Test
+[02 Relatório de Interface]: ./02-INTERFACE-Report-Test
 [03 Modelagem de API]: ./03-API-Test-Modeling
 [04 Modelagem de API]: ./04-API-Test-Modeling
 [03 Endpoint de API]: ./03-API-Endpoint
