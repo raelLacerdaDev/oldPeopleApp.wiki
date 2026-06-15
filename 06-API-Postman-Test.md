@@ -2,7 +2,7 @@
 
 Abaixo estão os scripts automatizados que devem ser inseridos na aba **Tests** (ou *Post-response*) no Postman para garantir a validação comportamental e de contrato do endpoint.
 
----
+
 
 ## 1. Implementação do CT-01: Exclusão com Sucesso (Caminho Feliz)
 
@@ -23,11 +23,13 @@ pm.test("Response time is less than 500ms", function () {
 pm.test("Response body is empty", function () {
     pm.expect(pm.response.text()).to.be.empty;
 });
+```
 
 ## 2. Implementação do CT-02: Recurso não encontrado (Caso de falha)
 
 Este script valida o comportamento esperado quando um registro não existe. Ele garante que a API responda com o status de erro
 
+```javascript
 // 1. Validação do Status Code de Erro
 pm.test("Status code is 404 Not Found", function () {
     pm.response.to.have.status(404);
@@ -44,3 +46,4 @@ pm.test("Error response matches schema", function () {
     pm.expect(jsonData).to.have.property("title").that.equals("Resource Not Found");
     pm.expect(jsonData).to.have.property("timestamp").that.is.a("number");
 });
+```
