@@ -13,7 +13,7 @@ Caso de Teste | Endpoint | Entrada | Resultado Esperado | Resultado Obtido | Sta
 CT05 | GET /memories | Nenhuma (Requisição simples) | 200 OK e listagem de todos os registros iniciais do banco | 200 OK, contendo a lista com os 25 registros cadastrados | Aprovado
 
 ### Evidências de Execução
-Resultado esperado: 200 OK
+**Resultado esperado: 200 OK**
 
 URL executada: `GET http://localhost:8080/memories`
 
