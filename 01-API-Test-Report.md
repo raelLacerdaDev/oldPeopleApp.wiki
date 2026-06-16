@@ -35,7 +35,9 @@ Response Body obtido no Postman:
   "lastUpdate": "2026-01-01T10:00:00Z"
 }
 ```
-Evidência: * Log Bruto: 01-get-id-valid-success.json
+
+Evidência:
+<img width="890" height="778" alt="imagem_2026-06-16_153134092" src="https://github.com/user-attachments/assets/eb1f1b5a-1e54-4432-bebd-f5fe8ead8427" />
 
 ### CT02 — Consulta de Memória com ID em Formato Inválido
 Resultado esperado: 400 Bad Request
@@ -52,8 +54,8 @@ Response Body obtido no Postman:
   "timestamp": "2026-06-16T14:55:10Z"
 }
 ```
-
-Evidência: * Log Bruto: 02-get-id-format-invalid.json
+Evidência:
+<img width="893" height="759" alt="imagem_2026-06-16_153207782" src="https://github.com/user-attachments/assets/2855a0ee-47dc-437e-b69d-f7dc4baf5f47" />
 
 ### CT03 — Consulta de Memória com ID Inexistente no Banco
 Resultado esperado: 404 Not Found
@@ -70,8 +72,8 @@ Response Body obtido no Postman:
   "timestamp": "2026-06-16T14:56:02Z"
 }
 ```
-
-Evidência: * Log Bruto: 03-get-id-not-found.json
+Evidência: 
+<img width="892" height="817" alt="imagem_2026-06-16_153232749" src="https://github.com/user-attachments/assets/38f19692-b99e-4512-af7f-06b4a7f520af" />
 
 ## Conclusão
 Os testes para o fluxo de consulta de memória por identificador (GET /memories/{id}) foram executados com sucesso no ambiente local. Os resultados obtidos coincidiram exatamente com as expectativas de negócio e as validações configuradas na camada de controle da API.
