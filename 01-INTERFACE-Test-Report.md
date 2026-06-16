@@ -15,5 +15,7 @@ A suíte de testes focada na acessibilidade visual foi executada no ambiente de 
 Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes e servem como comprovação técnica do processo:
 
 [log.html](https://github.com/user-attachments/files/29017023/log.html)
+
 [output.xml](https://github.com/user-attachments/files/29017032/output.xml)
+
 [report.html](https://github.com/user-attachments/files/29017034/report.html)
