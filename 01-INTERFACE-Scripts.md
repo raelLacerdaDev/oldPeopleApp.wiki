@@ -1,4 +1,5 @@
 ### Suíte de Teste — filtro.robot
+```Robot Framework
 *** Settings ***
 Library           AppiumLibrary
 Suite Setup       Abrir Aplicativo To Remember
@@ -21,3 +22,4 @@ CT09 - Validar se o tamanho da fonte do botao principal respeita o minimo de 18p
     Wait Until Element Is Visible     ${BTN_OBJECT_PHOTO}    timeout=5s
     Element Attribute Should Match    ${BTN_OBJECT_PHOTO}    clickable    true
     Element Should Be Visible        ${TXT_TITULO}
+```
