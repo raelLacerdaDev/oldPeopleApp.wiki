@@ -22,6 +22,12 @@ A tabela abaixo mapeia os Casos de Teste modelados contra os resultados obtidos 
 ## 📎 Evidências e Artefatos
 Os artefatos detalhados da execução, incluindo tempos de resposta de cada keyword e eventuais capturas de tela, foram gerados com sucesso e estão versionados junto à branch de testes.
 
-* 📄 `report.html`: Visão gerencial de alto nível.
-* 📄 `log.html`: Rastreamento técnico (step-by-step) dos elementos mapeados (xPath e accessibility_id).
-* 📄 `output.xml`: Dados brutos para integração contínua (CI/CD).
+* 📄 `report.html`: 
+[report.html](https://github.com/user-attachments/files/29001000/report.html)
+
+* 📄 `log.html`: 
+[output.xml](https://github.com/user-attachments/files/29000995/output.xml)
+
+
+* 📄 `output.xml`: 
+[log.html](https://github.com/user-attachments/files/29000987/log.html)
