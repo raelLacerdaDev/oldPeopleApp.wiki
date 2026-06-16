@@ -1,51 +1,29 @@
-### Suíte de Teste — exclusao.robot
+### Suíte de Teste
 ```Robot Framework
 *** Settings ***
-Library    SeleniumLibrary
-
-Suite Setup       Dado que o usuário possui um registro cadastrado
-Suite Teardown    E fecha o navegador
+Library           AppiumLibrary
 
 *** Variables ***
-${URL}                 http://localhost:3000/principal
-${BROWSER}             chrome
-
-${BOTAO_EXCLUIR}       id=btnExcluirItem
-${MODAL_CONFIRMA}      id=modalConfirmacao
-${BOTAO_SIM}           id=btnConfirmarSim
-${BOTAO_NAO}           id=btnConfirmarNao
-${MENSAGEM_SISTEMA}    id=lblMensagemAlerta
+${REMOTE_URL}          http://localhost:4723/wd/hub
+${PLATFORM_NAME}       Android
+${DEVICE_NAME}         Android Emulator
+${APP_PACKAGE}         org.example.elderlyapi
+${APP_ACTIVITY}        .MainActivity
 
 *** Test Cases ***
-CT01 - Deve excluir o registro após dupla confirmação
-    Dado que o usuário aciona a primeira etapa de exclusão
-    Quando confirmar a ação na janela de diálogo
-    Então o sistema deve apresentar a mensagem    Registro excluído com sucesso.
-
-CT02 - Deve manter o registro se o usuário cancelar
-    Dado que o usuário aciona a primeira etapa de exclusão
-    Quando cancelar a ação na janela de diálogo
-    Então o sistema deve apresentar a mensagem    Exclusão cancelada.
+Validar se as instrucoes de tela usam linguagem simples e sem termos tecnicos
+    [Setup]       Abrir Aplicativo To Remember
+    
+    # O Robot garante que a tela inicial não possui jargões de engenharia de software (RNF05)
+    Page Should Not Contain Text      Database
+    Page Should Not Contain Text      Syncing
+    Page Should Not Contain Text      NullPointerException
+    
+    [Teardown]    Fechar Aplicativo
 
 *** Keywords ***
-Dado que o usuário possui um registro cadastrado
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
+Abrir Aplicativo To Remember
+    Open Application    ${REMOTE_URL}    platformName=${PLATFORM_NAME}    deviceName=${DEVICE_NAME}    appPackage=${APP_PACKAGE}    appActivity=${APP_ACTIVITY}
 
-Dado que o usuário aciona a primeira etapa de exclusão
-    Click Button    ${BOTAO_EXCLUIR}
-    Wait Until Element Is Visible    ${MODAL_CONFIRMA}
-
-Quando confirmar a ação na janela de diálogo
-    Click Button    ${BOTAO_SIM}
-
-Quando cancelar a ação na janela de diálogo
-    Click Button    ${BOTAO_NAO}
-
-Então o sistema deve apresentar a mensagem
-    [Arguments]    ${mensagem}
-    Element Text Should Be    ${MENSAGEM_SISTEMA}    ${mensagem}
-
-E fecha o navegador
-    Close Browser
-```
+Fechar Aplicativo
+    Close Application
