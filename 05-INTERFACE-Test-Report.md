@@ -1,19 +1,27 @@
-# Amostras de Execução (Logs)
+# 🧪 Relatório de Execução de Testes E2E - UI (Fluxo de Criação de Memória)
 
-## Resultados de Sucesso (Report/Console)
+## 📊 Resumo da Execução
+* **Data da Execução:** 16 de Junho de 2026
+* **Ambiente de Teste:** Emulador Android (UiAutomator2) / Jetpack Compose
+* **Framework:** Robot Framework + AppiumLibrary
+* **Taxa de Sucesso:** 100% (2/2)
 
-Diferente de requisições de API (que retornam um Payload JSON), os testes automatizados de Interface com Robot Framework geram *logs* de execução em tela e arquivos HTML (`report.html` e `log.html`). 
+---
 
-Abaixo está a representação padrão do terminal indicando que as validações de UI encontraram os elementos esperados no tempo correto (Status: `PASS`).
+## 📋 Matriz de Resultados
 
-```text
-==============================================================================
-Test Suite UI Navigation Compose KMP                                                    
-==============================================================================
-CT_01: Iniciar o fluxo de criacao de memoria                          | PASS |
-------------------------------------------------------------------------------
-CT_02: Cancelar fluxo de criacao e retornar para home                 | PASS |
-------------------------------------------------------------------------------
-Test Suite UI Navigation Compose KMP                                  | PASS |
-2 tests, 2 passed, 0 failed
-==============================================================================
+A tabela abaixo mapeia os Casos de Teste modelados contra os resultados obtidos na execução automatizada, garantindo que os critérios de aceite da interface foram devidamente validados.
+
+| ID | Cenário de Teste | Validação do Requisito (Ação E2E) | Resultado Obtido | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **CT-01** | Iniciar o fluxo de criação de memória | O sistema deve transitar o estado de `CreationFlowStep.NONE` para `OBJECT_PHOTO` ao clicar em "Create New Memory". | A barra superior atualizou corretamente para "Step 1 of 2" e o texto instrucional ficou visível no DOM. | ✅ **PASS** |
+| **CT-02** | Cancelar fluxo de criação e retornar para home | O sistema deve interceptar a ação de voltar (`Go Back`) e restaurar o estado da UI para `NONE`. | O estado da tela foi restaurado com sucesso para a Home, exibindo "Welcome!". | ✅ **PASS** |
+
+---
+
+## 📎 Evidências e Artefatos
+Os artefatos detalhados da execução, incluindo tempos de resposta de cada keyword e eventuais capturas de tela, foram gerados com sucesso e estão versionados junto à branch de testes.
+
+* 📄 `report.html`: Visão gerencial de alto nível.
+* 📄 `log.html`: Rastreamento técnico (step-by-step) dos elementos mapeados (xPath e accessibility_id).
+* 📄 `output.xml`: Dados brutos para integração contínua (CI/CD).
