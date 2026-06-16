@@ -1,42 +1,23 @@
 # Endpoint
-Método: `DELETE`
+Endpoint: `GET /memories``
 
-`Caminho: /registros/{id}`
+Descrição: Responsável por listar todas as memórias afetivas registradas no sistema em ordem crescente de criação.
 
-Descrição
-Gerencia o fluxo de exclusão em duas etapas de um item salvo. A primeira chamada retém o item e a segunda (passando o parâmetro confirmar=true) apaga o dado definitivamente.
+### Requisição
+Headers:
 
-Requisição
-URL Params: id (string) — ID único do registro.
+Content-Type: `application/json`
 
-Query Params: confirmar (boolean) — true para apagar definitivamente; false ou ausente para apenas iniciar o fluxo de tela.
-
-
+## Respostas
+**200 OK — Lista de memórias retornada com sucesso**
 ```JSON
-{
-  "status": "sucesso",
-  "mensagem": "Janela de diálogo ativa. Aguardando dupla confirmação.",
-  "idRegistro": "reg_12345",
-  "estado": "aguardando_confirmacao"
-}
+[
+  {
+    "id": 1,
+    "creationDate": "2026-01-01T10:00:00Z",
+    "objectPhotoPath": "s3://my-bucket/memories/photo_01.jpg",
+    "localPhotoPath": "/data/local/memories/photo_01.jpg",
+    "lastUpdate": "2026-01-01T10:00:00Z"
+  }
+]
 ```
-**200 OK — Primeira Etapa: Aguardando Confirmação**
-
-```JSON
-{
-  "status": "sucesso",
-  "mensagem": "Dados apagados definitivamente do armazenamento interno.",
-  "idRegistro": "reg_12345",
-  "estado": "excluido"
-}
-```
-**200 OK — Segunda Etapa: Excluído com Sucesso**
-
-```JSON
-{
-  "status": "erro",
-  "mensagem": "O registro solicitado não existe ou já foi apagado.",
-  "codigoErro": "REGISTRO_NAO_ENCONTRADO"
-} 
-```
-**404 Not Found — Registro Não Encontrado**
