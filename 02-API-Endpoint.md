@@ -1,5 +1,5 @@
 # Endpoint
-Endpoint: `GET /memories``
+Endpoint: `GET /memories`
 
 Descrição: Responsável por listar todas as memórias afetivas registradas no sistema em ordem crescente de criação.
 
