@@ -1,64 +1,33 @@
 # Modelagem de Teste de API — Particionamento de Equivalência
-### Endpoint
 
-Método: `POST`
+### Endpoint: `GET /memories/{id}`
 
-Caminho: `/registros`
-
-### Contexto do Teste
-Este teste valida as regras do RF01 (Captura Pareada), garantindo que o sistema obrigue o envio sequencial e completo do par de fotos (Objeto + Local), rejeitando fluxos incompletos conforme determinado pela RN-09.
+### Cenário: Consulta de uma memória específica através do identificador numérico (id).
 
 
-### Partições de Equivalência — Envio de Mídias (Fotos)
+### Partições de Equivalência — ID da Memória
 
 Índice | Partição | Descrição | Resultado Esperado
 -- | -- | -- | --
-P1 | Registro Completo | Envio simultâneo e válido da foto do objeto e da foto do local | Registro criado com sucesso (201 Created)
-P2 | Ausência da Foto do Objeto | Envio apenas da foto do local, omitindo o objeto | Erro de validação de fluxo (400 Bad Request)
-P3 | Ausência da Foto do Local | Envio apenas da foto do objeto, omitindo o local | Erro de validação de fluxo (400 Bad Request)
-P4 | Registro sem Mídias | Envio dos metadados sem nenhuma das imagens anexadas | Erro de campos obrigatórios (400 Bad Request)
+P1 | ID Inválido | Envio de caracteres não numéricos (ex: texto, símbolos) | 400 Bad Request / Erro de formato
+P2 | ID Inexistente | Número de ID válido, mas que não existe no banco de dados | 404 Not Found
+P3 | ID Válido | Número de ID de uma memória previamente cadastrada | 200 OK — Retorna os dados da memória
 
-### Casos de Teste (CT)
-CT01 — Partição P1: Registro Completo (Sucesso)
-```JSON
-{
-  "categoria": "Remédios",
-  "fotoObjeto": "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
-  "fotoLocal": "data:image/jpeg;base64,/4Y2FhZ2N0..."
-}
-```
+## Casos de Teste Derivados 
+### CT01 — Partição P1 (Inválido):
 
-Resultado esperado: _201 Created_ - Registro salvo com sucesso.
+Path: /memories/abc
 
-CT02 — Partição P2: Ausência da Foto do Objeto
-```JSON
-{
-  "categoria": "Remédios",
-  "fotoObjeto": null,
-  "fotoLocal": "data:image/jpeg;base64,/4Y2FhZ2N0..."
-}
-```
+Resultado esperado: 400 Bad Request
 
-Resultado esperado: _400 Bad Request_ - Mensagem: "A foto do objeto é obrigatória."
+### CT02 — Partição P2 (Inexistent):
 
-CT03 — Partição P3: Ausência da Foto do Local
-```JSON
-{
-  "categoria": "Remédios",
-  "fotoObjeto": "data:image/jpeg;base64,/9j/4AAQSkZJRg...",
-  "fotoLocal": ""
-}
-```
+Path: /memories/9999
 
-Resultado esperado: _400 Bad Request_ - Mensagem: "A foto do local é obrigatória."
+Resultado esperado: 404 Not Found
 
-CT04 — Partição P4: Registro sem Mídias
-```JSON 
-{
-  "categoria": "Chaves",
-  "fotoObjeto": null,
-  "fotoLocal": null
-}
-```
+### CT03 — Partição P3 (Válido):
 
-Resultado esperado: _400 Bad Request_ - Mensagem: "O par de fotos não foi enviado."
+Path: /memories/1
+
+Resultado esperado: 200 OK
