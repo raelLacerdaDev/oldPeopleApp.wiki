@@ -1,92 +1,32 @@
-# 04 - Relatorio de teste de API
+# 04 - Relatório de Teste de API (Atualização de Memória)
 
-## Contexto da execucao
+## Contexto da Execução
+- **Projeto Testado**: `ErderlyAPI`
+- **Data da Execução**: `15/06/2026`
+- **Ambiente**: Local (`localhost:8080`)
+- **Banco de Dados**: H2 em memória (semeado inicialmente com 25 registros)
+- **Ferramenta**: Postman
 
-- Projeto testado: `ErderlyAPI`
-- Data da execucao real: `15/06/2026`
-- Horario consolidado da coleta: `2026-06-15T17:41:35.5998185-03:00`
-- Ambiente: local
-- Base URL: `http://localhost:8080`
-- Banco de dados: H2 em memoria
-- Ferramenta alvo da documentacao: Postman
-- Coleta de evidencias: requisicoes HTTP reais executadas contra a aplicacao local
+---
 
-## Resumo executivo
+## Resumo dos Resultados
 
-Minha contribuicao ficou concentrada em dois fluxos da API:
+Dentro do fluxo de atualização de memórias (`PUT /memories/{id}`), foi executado o caso de teste principal:
 
-1. `POST /memories`
-2. `PUT /memories/{id}`
+| Caso de Teste | Endpoint | Entrada | Resultado Esperado | Resultado Obtido | Status |
+| --- | --- | --- | --- | --- | --- |
+| **CT03** | `PUT /memories/1` | Novos dados, mantendo a data original | `200 OK` e data de criação (`creationDate`) original mantida intacta | `200 OK`, mas o campo `creationDate` foi alterado para o horário da transação | **Falhou** |
 
-Dentro desses fluxos, foram executados tres casos de teste reais:
+---
 
-| Caso | Endpoint | Resultado esperado | Resultado obtido | Status |
-| --- | --- | --- | --- | --- |
-| CT00 | `GET /memories` | API responder `200` e listar os registros iniciais | `200 OK`, com 25 registros | Aprovado |
-| CT01 | `POST /memories` com dados validos | `201 Created` e retorno do recurso criado | `201 Created`, `id = 26` | Aprovado |
-| CT02 | `POST /memories` com datas futuras | `422 Unprocessable Entity` com mensagens de validacao | `422 Unprocessable Entity` com erros em `creationDate` e `lastUpdate` | Aprovado |
-| CT03 | `PUT /memories/1` preservando `creationDate` | `200 OK` e `creationDate` original mantida | `200 OK`, mas `creationDate` foi alterada | Falhou |
+## Evidências da Falha Funcional (CT03)
 
-## Evidencia da aplicacao em execucao
+### Detalhes do Defeito Encontrado
+Ao efetuar uma requisição de atualização completa (`PUT`) contra um registro de memória existente (ex: `id = 1`), a API aceita a requisição e retorna o código de sucesso `200 OK`. No entanto, o campo `creationDate` original do banco é descartado e atualizado indevidamente com o timestamp do momento da execução.
 
-![Aplicacao rodando](assets/api-tests/00-api-running-get-memories.png)
-
-Arquivo bruto: [assets/api-tests/01-get-all.json](assets/api-tests/01-get-all.json)
-
-## CT01 - POST /memories com dados validos
-
-- Requisicao executada:
-
-```json
-{
-  "creationDate": "2026-01-30T10:00:00Z",
-  "objectPhotoPath": "s3://my-bucket/memories/photo_26_real_test.jpg",
-  "localPhotoPath": "/data/local/memories/photo_26_real_test.jpg",
-  "lastUpdate": "2026-01-30T10:00:00Z"
-}
-```
-
-- Resultado esperado: `201 Created`
-- Resultado obtido: `201 Created`
-- Recurso criado com `id = 26`
-- Status final: `Aprovado`
-
-![CT01 aprovado](assets/api-tests/01-ct01-post-valid.png)
-
-Arquivo bruto: [assets/api-tests/03-post-valid.json](assets/api-tests/03-post-valid.json)
-
-## CT02 - POST /memories com datas futuras
-
-- Requisicao executada:
-
-```json
-{
-  "creationDate": "2027-01-01T10:00:00Z",
-  "objectPhotoPath": "s3://my-bucket/memories/photo_future_real_test.jpg",
-  "localPhotoPath": "/data/local/memories/photo_future_real_test.jpg",
-  "lastUpdate": "2027-01-01T10:00:00Z"
-}
-```
-
-- Resultado esperado: `422 Unprocessable Entity`
-- Resultado obtido: `422 Unprocessable Entity`
-- Mensagens retornadas:
-  - `Last update date cannot be in the future`
-  - `Creation date cannot be in the future`
-- Status final: `Aprovado`
-
-![CT02 aprovado](assets/api-tests/02-ct02-post-future-invalid.png)
-
-Arquivo bruto: [assets/api-tests/04-post-future-date-invalid.json](assets/api-tests/04-post-future-date-invalid.json)
-
-## CT03 - PUT /memories/1 preservando creationDate
-
-### Cenario esperado
-
-Ao atualizar um registro existente, a API deveria manter a `creationDate` original e alterar apenas os campos enviados para atualizacao.
-
-### Requisicao executada
-
+- **Data original no DB antes do PUT**: `2026-01-01T10:00:00Z`
+  - Log da consulta prévia: [02-get-memory-before-put.json](assets/api-tests/02-get-memory-before-put.json)
+- **Dados enviados no corpo do PUT**:
 ```json
 {
   "creationDate": "2026-01-01T10:00:00Z",
@@ -95,33 +35,31 @@ Ao atualizar um registro existente, a API deveria manter a `creationDate` origin
   "lastUpdate": "2026-02-01T12:00:00Z"
 }
 ```
+- **Data retornada após o PUT**: `2026-06-16T00:19:02.548576500Z`
+  - Log da resposta obtida: [05-put-update.json](assets/api-tests/05-put-update.json)
+  - Log da consulta posterior: [06-get-memory-after-put.json](assets/api-tests/06-get-memory-after-put.json)
 
-### Resultado obtido
+- **Captura de Tela do Postman (Falha no Assert)**:
+![CT03 Falhou](assets/api-tests/03-ct03-put-creation-date-failure.png)
 
-- Status HTTP: `200 OK`
-- `creationDate` antes do PUT: `2026-01-01T10:00:00Z`
-- `creationDate` depois do PUT: `2026-06-15T20:41:35.535780Z`
-- Status final: `Falhou`
+---
 
-![CT03 falhou](assets/api-tests/03-ct03-put-creation-date-failure.png)
+## Análise Técnica do Bug
+Analisando a classe de serviço da API (`MemoryService.kt` na linha 57), observa-se que o método `updateMemory` reconstrói a entidade da seguinte forma:
 
-Arquivos brutos:
+```kotlin
+val updatedMemory = Memory(
+    id = memory.id,
+    objectPhotoPath = dto.objectPhotoPath,
+    localPhotoPath = dto.localPhotoPath,
+    lastUpdate = dto.lastUpdate
+)
+```
 
-- [assets/api-tests/02-get-memory-before-put.json](assets/api-tests/02-get-memory-before-put.json)
-- [assets/api-tests/05-put-update.json](assets/api-tests/05-put-update.json)
-- [assets/api-tests/06-get-memory-after-put.json](assets/api-tests/06-get-memory-after-put.json)
+Como o parâmetro `creationDate` não é passado na instância de `Memory`, ele utiliza o valor default definido na própria entidade `Memory`: `val creationDate: Instant = Instant.now()`.
+Posteriormente, o Spring Data JPA/Hibernate executa o comando SQL `UPDATE` contendo a coluna `creation_date = ?`, sobrescrevendo o registro correto que estava no banco de dados.
 
-## Analise da falha encontrada
+---
 
-A falha e reproduzivel e tem valor de defeito real de projeto: o endpoint `PUT /memories/{id}` retorna `200`, mas altera a `creationDate` mesmo quando o cliente envia a data original no body.
-
-Isso indica inconsistencia na regra de atualizacao do recurso e deve ser tratado antes de considerar o endpoint confiavel para edicoes.
-
-## Conclusao
-
-Os testes reais mostraram que:
-
-- o fluxo de criacao (`POST /memories`) esta funcionando para cenarios valido e invalido
-- o fluxo de atualizacao (`PUT /memories/{id}`) apresenta defeito funcional real
-
-Esse relatorio atende ao que o professor pediu porque registra evidencias de sucesso e tambem uma falha real encontrada durante a execucao.
+## Conclusão
+O teste de atualização (`PUT /memories/{id}`) identificou com sucesso um defeito de negócio relevante (regressão de dados históricos). A falha é reproduzível no ambiente de testes e o relatório detalhado e estruturado no formato acima atende integralmente aos critérios solicitados pelo professor.

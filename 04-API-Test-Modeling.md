@@ -1,53 +1,67 @@
 # Modelagem de Teste de API — Tabela de Decisão
+
 ### Endpoint
-
-Método: `GET`
-
-Caminho: `/registros?categoria={categoria}`
+- **Método**: `PUT`
+- **Caminho**: `/memories/{id}`
 
 ### Contexto do Teste
-Esta modelagem aplica a técnica de Tabela de Decisão sobre o requisito RF04 (Categorização Simplificada). O objetivo é garantir que o sistema permita filtrar a lista principal por categoria de forma simples e consistente, conforme determinado pelas regras BR-10 e BR-14.
+Esta modelagem aplica a técnica de **Tabela de Decisão** sobre o requisito RF02 (Atualização de Memória). O objetivo principal é verificar a integridade da edição dos dados, garantindo que:
+1. Memórias inexistentes retornem `404 Not Found`.
+2. Dados inválidos retornem erros de validação apropriados.
+3. Memórias existentes atualizem seus caminhos de fotos e datas de atualização, mantendo a data de criação (`creationDate`) original inalterada (Regra de Negócio de preservação de histórico).
 
-### Tabela de Decisão — Filtro por Categoria
+---
 
-Condição / Regra | R1 | R2 | R3 | R4
--- | -- | -- | -- | --
-Categoria informada é válida | Sim | Sim | Não | Não
-Existem registros para a categoria | Sim | Não | - | -
-Formato do parâmetro é válido | Sim | Sim | Sim | Não
-Resultado esperado | 200 OK com resultados | 200 OK com lista vazia | 400 Bad Request | 400 Bad Request
+### Tabela de Decisão — Fluxo de Atualização
 
-### Interpretação das Regras
-- R1: Categoria válida com registros encontrados.
-- R2: Categoria válida, mas sem registros associados.
-- R3: Categoria fora da lista permitida pelo sistema.
-- R4: Parâmetro de categoria enviado em formato inválido.
+Condição / Regra | R1 (Sucesso) | R2 (Dados Inválidos) | R3 (ID Inexistente)
+--- | --- | --- | ---
+**C1: O ID da memória existe no DB?** | Sim | Sim | Não
+**C2: As datas enviadas são válidas?** | Sim | Não | Sim
+**C3: As fotos estão preenchidas?** | Sim | Sim | Sim
+**Resultado Esperado (HTTP)** | `200 OK` | `422 Unprocessable Entity` (ou `400`) | `404 Not Found`
+**Resultado Esperado (Negócio)** | Preservar `creationDate` | Rejeitar atualização | Rejeitar atualização
+
+---
 
 ### Casos de Teste Derivados (CT)
-CT13 — Regra R1: Categoria válida com resultados
-Pré-condição: Existem registros salvos com a categoria "Remédios".
 
-Payload/Parâmetros: `GET /registros?categoria=Remédios`
+#### CT03 — Regra R1: Atualização de Memória Existente (Cenário de Sucesso Esperado)
+- **Pré-condição**: A memória com `id = 1` existe no banco de dados com a `creationDate = 2026-01-01T10:00:00Z`.
+- **Payload (Body)**:
+```json
+{
+  "creationDate": "2026-01-01T10:00:00Z",
+  "objectPhotoPath": "s3://my-bucket/memories/photo_01_updated_real_test.jpg",
+  "localPhotoPath": "/data/local/memories/photo_01_updated_real_test.jpg",
+  "lastUpdate": "2026-02-01T12:00:00Z"
+}
+```
+- **Resultado esperado**: `200 OK` - Registro atualizado com sucesso. O campo `creationDate` retornado deve continuar sendo o original (`2026-01-01T10:00:00Z`).
+- **Nota**: Este teste foi desenhado para verificar se a regra de preservação do `creationDate` é cumprida. Na execução real, identificou-se uma falha (bug), pois o sistema alterou a data de criação.
 
-Resultado esperado: _200 OK_ - A API deve retornar apenas registros da categoria "Remédios".
+#### CT04 — Regra R2: Atualização com Dados Inválidos (Datas no Futuro)
+- **Pré-condição**: A memória com `id = 1` existe no banco de dados.
+- **Payload (Body)**:
+```json
+{
+  "creationDate": "2027-01-01T10:00:00Z",
+  "objectPhotoPath": "s3://my-bucket/memories/photo_01_updated_real_test.jpg",
+  "localPhotoPath": "/data/local/memories/photo_01_updated_real_test.jpg",
+  "lastUpdate": "2027-01-01T10:00:00Z"
+}
+```
+- **Resultado esperado**: `422 Unprocessable Entity` - Retornar erro de validação informando que as datas de criação e última atualização não podem ser no futuro.
 
-CT14 — Regra R2: Categoria válida sem resultados
-Pré-condição: Não existem registros salvos com a categoria "Documentos".
-
-Payload/Parâmetros: `GET /registros?categoria=Documentos`
-
-Resultado esperado: _200 OK_ - A API deve retornar lista vazia.
-
-CT15 — Regra R3: Categoria inválida
-Cenário: O cliente informa uma categoria fora das opções reconhecidas pelo sistema.
-
-Payload/Parâmetros: `GET /registros?categoria=Animais`
-
-Resultado esperado: _400 Bad Request_ - Mensagem amigável informando que a categoria é inválida.
-
-CT16 — Regra R4: Formato inválido do parâmetro
-Cenário: O cliente envia a categoria em formato incompatível com o endpoint.
-
-Payload/Parâmetros: `GET /registros?categoria[]=Remédios`
-
-Resultado esperado: _400 Bad Request_ - Mensagem amigável informando que o parâmetro de categoria está malformado.
+#### CT05 — Regra R3: Atualização de Memória Inexistente
+- **Pré-condição**: O identificador `id = 999` não corresponde a nenhum registro de memória no banco de dados.
+- **Payload (Body)**:
+```json
+{
+  "creationDate": "2026-01-01T10:00:00Z",
+  "objectPhotoPath": "s3://my-bucket/memories/photo_999_updated.jpg",
+  "localPhotoPath": "/data/local/memories/photo_999_updated.jpg",
+  "lastUpdate": "2026-02-01T12:00:00Z"
+}
+```
+- **Resultado esperado**: `404 Not Found` - Mensagem amigável informando que a memória com ID 999 não foi encontrada.

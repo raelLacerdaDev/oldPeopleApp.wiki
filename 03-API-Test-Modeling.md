@@ -1,47 +1,66 @@
 # Modelagem de Teste de API — Particionamento de Equivalência
+
 ### Endpoint
-
-Método: `GET`
-
-Caminho: `/registros`
+- **Método**: `POST`
+- **Caminho**: `/memories`
 
 ### Contexto do Teste
-Esta modelagem aplica a técnica de Particionamento de Equivalência sobre o requisito RF03 (Listagem Inicial). O objetivo é garantir que o sistema exiba corretamente a lista de registros salvos na tela principal, respeitando a recuperação local dos dados e a ordenação cronológica reversa, conforme determinado pelas regras BR-13 e BR-14.
+Esta modelagem aplica a técnica de **Particionamento de Equivalência** sobre o requisito RF01 (Cadastro de Memória). O objetivo é garantir que o sistema valide corretamente os dados de entrada, impedindo o cadastro de memórias com datas futuras (regras de validação do Spring Boot via annotations `@PastOrPresent`) ou caminhos de fotos vazios (via annotation `@NotBlank`).
 
-### Partições de Equivalência — Listagem de Registros
+---
 
-Índice | Partição | Descrição | Resultado Esperado
--- | -- | -- | --
-P1 | Lista com Múltiplos Registros | Existem dois ou mais registros salvos no dispositivo | Retorno 200 OK com lista ordenada do mais recente para o mais antigo
-P2 | Lista com Registro Único | Existe apenas um registro salvo no dispositivo | Retorno 200 OK com lista contendo um único item
-P3 | Lista Vazia | Não existem registros salvos no dispositivo | Retorno 200 OK com lista vazia
-P4 | Requisição Malformada | A consulta contém parâmetro incompatível com a listagem padrão | Erro de validação (400 Bad Request)
+### Partições de Equivalência
 
-### Casos de Teste (CT)
-CT09 — Partição P1: Lista com Múltiplos Registros
-Pré-condição: O dispositivo possui ao menos 3 registros válidos salvos em horários diferentes.
+Índice | Campo | Partição | Descrição | Resultado Esperado
+--- | --- | --- | --- | ---
+**P1** | `creationDate` | Data Válida | Data no passado ou presente | Permite cadastro (se outros campos forem válidos)
+**P2** | `creationDate` | Data Inválida | Data no futuro | Retorna erro (422 Unprocessable Entity)
+**P3** | `lastUpdate` | Data Válida | Data no passado ou presente | Permite cadastro (se outros campos forem válidos)
+**P4** | `lastUpdate` | Data Inválida | Data no futuro | Retorna erro (422 Unprocessable Entity)
+**P5** | `objectPhotoPath` | Caminho Válido | String preenchida e não vazia | Permite cadastro
+**P6** | `objectPhotoPath` | Caminho Inválido | String vazia, em branco ou nula | Retorna erro (400 Bad Request)
+**P7** | `localPhotoPath` | Caminho Válido | String preenchida e não vazia | Permite cadastro
+**P8** | `localPhotoPath` | Caminho Inválido | String vazia, em branco ou nula | Retorna erro (400 Bad Request)
 
-Payload/Parâmetros: `GET /registros`
+---
 
-Resultado esperado: _200 OK_ - A API deve retornar os registros em ordem cronológica reversa, com o mais recente na primeira posição da lista.
+### Casos de Teste Derivados (CT)
 
-CT10 — Partição P2: Lista com Registro Único
-Pré-condição: O dispositivo possui apenas 1 registro salvo.
+#### CT01 — Cadastro com dados válidos (Partições P1, P3, P5, P7)
+- **Pré-condição**: Nenhuma.
+- **Payload (Request Body)**:
+```json
+{
+  "creationDate": "2026-01-30T10:00:00Z",
+  "objectPhotoPath": "s3://my-bucket/memories/photo_26_real_test.jpg",
+  "localPhotoPath": "/data/local/memories/photo_26_real_test.jpg",
+  "lastUpdate": "2026-01-30T10:00:00Z"
+}
+```
+- **Resultado esperado**: `201 Created` - Memória criada com sucesso, retornando o corpo preenchido e ID gerado.
 
-Payload/Parâmetros: `GET /registros`
+#### CT02 — Cadastro com datas futuras (Partições P2, P4, P5, P7)
+- **Pré-condição**: Enviar datas superiores ao horário atual do sistema.
+- **Payload (Request Body)**:
+```json
+{
+  "creationDate": "2027-01-01T10:00:00Z",
+  "objectPhotoPath": "s3://my-bucket/memories/photo_future_real_test.jpg",
+  "localPhotoPath": "/data/local/memories/photo_future_real_test.jpg",
+  "lastUpdate": "2027-01-01T10:00:00Z"
+}
+```
+- **Resultado esperado**: `422 Unprocessable Entity` - Retornar erro de validação para as datas futuras.
 
-Resultado esperado: _200 OK_ - A API deve retornar uma lista com exatamente 1 item.
-
-CT11 — Partição P3: Lista Vazia
-Pré-condição: O dispositivo não possui registros salvos.
-
-Payload/Parâmetros: `GET /registros`
-
-Resultado esperado: _200 OK_ - A API deve retornar lista vazia, sem falha de execução.
-
-CT12 — Partição P4: Requisição Malformada
-Cenário: O cliente envia um parâmetro incompatível com a listagem padrão.
-
-Payload/Parâmetros: `GET /registros?ordem=123`
-
-Resultado esperado: _400 Bad Request_ - Mensagem amigável informando que o parâmetro de consulta é inválido.
+#### CT03 — Cadastro com foto de objeto em branco (Partições P1, P3, P6, P7)
+- **Pré-condição**: Enviar campo `objectPhotoPath` como string vazia.
+- **Payload (Request Body)**:
+```json
+{
+  "creationDate": "2026-01-30T10:00:00Z",
+  "objectPhotoPath": "",
+  "localPhotoPath": "/data/local/memories/photo_26_real_test.jpg",
+  "lastUpdate": "2026-01-30T10:00:00Z"
+}
+```
+- **Resultado esperado**: `400 Bad Request` - Retornar erro de validação informando que o caminho da foto do objeto é obrigatório e não pode estar em branco.

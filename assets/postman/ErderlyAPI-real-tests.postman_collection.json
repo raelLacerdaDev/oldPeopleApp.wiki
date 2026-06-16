@@ -1,0 +1,193 @@
+{
+  "info": {
+    "_postman_id": "e864d1c8-9d61-4b4a-8450-66ba1d6b89d5",
+    "name": "ErderlyAPI - Real API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection com requisicoes reais da ErderlyAPI para apoiar as paginas 03 e 04 da wiki."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "memoryId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /memories - verificar API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/memories",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "memories"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code deve ser 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Resposta deve conter uma lista\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(Array.isArray(json)).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT01 - POST /memories com dados validos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"creationDate\": \"2026-01-30T10:00:00Z\",\n  \"objectPhotoPath\": \"s3://my-bucket/memories/photo_26_real_test.jpg\",\n  \"localPhotoPath\": \"/data/local/memories/photo_26_real_test.jpg\",\n  \"lastUpdate\": \"2026-01-30T10:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/memories",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "memories"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code deve ser 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Resposta deve retornar o recurso criado\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.id).to.be.a(\"number\");",
+              "    pm.expect(json.creationDate).to.eql(\"2026-01-30T10:00:00Z\");",
+              "    pm.expect(json.objectPhotoPath).to.eql(\"s3://my-bucket/memories/photo_26_real_test.jpg\");",
+              "    pm.expect(json.localPhotoPath).to.eql(\"/data/local/memories/photo_26_real_test.jpg\");",
+              "    pm.expect(json.lastUpdate).to.eql(\"2026-01-30T10:00:00Z\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT02 - POST /memories com datas futuras",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"creationDate\": \"2027-01-01T10:00:00Z\",\n  \"objectPhotoPath\": \"s3://my-bucket/memories/photo_future_real_test.jpg\",\n  \"localPhotoPath\": \"/data/local/memories/photo_future_real_test.jpg\",\n  \"lastUpdate\": \"2027-01-01T10:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/memories",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "memories"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code deve ser 422\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});",
+              "",
+              "pm.test(\"Resposta deve sinalizar erro de validacao\", function () {",
+              "    const json = pm.response.json();",
+              "    const fieldNames = json.errors.map(item => item.fieldName);",
+              "",
+              "    pm.expect(json.status).to.eql(422);",
+              "    pm.expect(json.error).to.eql(\"Invalid data\");",
+              "    pm.expect(fieldNames).to.include(\"creationDate\");",
+              "    pm.expect(fieldNames).to.include(\"lastUpdate\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CT03 - PUT /memories/1 preservando creationDate",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"creationDate\": \"2026-01-01T10:00:00Z\",\n  \"objectPhotoPath\": \"s3://my-bucket/memories/photo_01_updated_real_test.jpg\",\n  \"localPhotoPath\": \"/data/local/memories/photo_01_updated_real_test.jpg\",\n  \"lastUpdate\": \"2026-02-01T12:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/memories/{{memoryId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "memories",
+            "{{memoryId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code deve ser 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"creationDate deve continuar igual a original\", function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.creationDate).to.eql(\"2026-01-01T10:00:00Z\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

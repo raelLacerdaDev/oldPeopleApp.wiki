@@ -1,0 +1,20 @@
+﻿{
+    "timestamp":  "2026-06-15T17:41:35.2951433-03:00",
+    "method":  "POST",
+    "uri":  "http://localhost:8080/memories",
+    "requestBody":  {
+                        "creationDate":  "2026-01-30T10:00:00Z",
+                        "objectPhotoPath":  "s3://my-bucket/memories/photo_26_real_test.jpg",
+                        "localPhotoPath":  "/data/local/memories/photo_26_real_test.jpg",
+                        "lastUpdate":  "2026-01-30T10:00:00Z"
+                    },
+    "statusCode":  201,
+    "responseBodyRaw":  "{\"id\":26,\"creationDate\":\"2026-01-30T10:00:00Z\",\"objectPhotoPath\":\"s3://my-bucket/memories/photo_26_real_test.jpg\",\"localPhotoPath\":\"/data/local/memories/photo_26_real_test.jpg\",\"lastUpdate\":\"2026-01-30T10:00:00Z\"}",
+    "responseBody":  {
+                         "id":  26,
+                         "creationDate":  "2026-01-30T10:00:00Z",
+                         "objectPhotoPath":  "s3://my-bucket/memories/photo_26_real_test.jpg",
+                         "localPhotoPath":  "/data/local/memories/photo_26_real_test.jpg",
+                         "lastUpdate":  "2026-01-30T10:00:00Z"
+                     }
+}

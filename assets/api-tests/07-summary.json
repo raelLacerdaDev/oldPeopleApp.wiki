@@ -1,0 +1,42 @@
+﻿{
+    "executedAt":  "2026-06-15T17:41:35.5998185-03:00",
+    "baseUrl":  "http://localhost:8080",
+    "seededMemoriesReturned":  25,
+    "cases":  [
+                  {
+                      "id":  "CT01",
+                      "title":  "POST /memories com dados validos",
+                      "expected":  "HTTP 201 e retorno do recurso criado",
+                      "actualStatus":  201,
+                      "actualCreatedId":  26,
+                      "status":  "Aprovado"
+                  },
+                  {
+                      "id":  "CT02",
+                      "title":  "POST /memories com datas futuras",
+                      "expected":  "HTTP 422 com mensagens de validacao para creationDate e lastUpdate",
+                      "actualStatus":  422,
+                      "actualErrors":  [
+                                           {
+                                               "fieldName":  "lastUpdate",
+                                               "message":  "Last update date cannot be in the future"
+                                           },
+                                           {
+                                               "fieldName":  "creationDate",
+                                               "message":  "Creation date cannot be in the future"
+                                           }
+                                       ],
+                      "status":  "Aprovado"
+                  },
+                  {
+                      "id":  "CT03",
+                      "title":  "PUT /memories/1 preservando creationDate original",
+                      "expected":  "HTTP 200 e creationDate mantida apos atualizacao",
+                      "actualStatus":  200,
+                      "creationDateBefore":  "2026-01-01T10:00:00Z",
+                      "creationDateAfter":  "2026-06-15T20:41:35.535780Z",
+                      "status":  "Falhou",
+                      "observation":  "A API alterou a creationDate durante o PUT"
+                  }
+              ]
+}

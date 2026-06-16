@@ -1,0 +1,15 @@
+﻿{
+    "timestamp":  "2026-06-15T17:41:35.5712998-03:00",
+    "method":  "GET",
+    "uri":  "http://localhost:8080/memories/1",
+    "requestBody":  null,
+    "statusCode":  200,
+    "responseBodyRaw":  "{\"id\":1,\"creationDate\":\"2026-06-15T20:41:35.535780Z\",\"objectPhotoPath\":\"s3://my-bucket/memories/photo_01_updated_real_test.jpg\",\"localPhotoPath\":\"/data/local/memories/photo_01_updated_real_test.jpg\",\"lastUpdate\":\"2026-02-01T12:00:00Z\"}",
+    "responseBody":  {
+                         "id":  1,
+                         "creationDate":  "2026-06-15T20:41:35.535780Z",
+                         "objectPhotoPath":  "s3://my-bucket/memories/photo_01_updated_real_test.jpg",
+                         "localPhotoPath":  "/data/local/memories/photo_01_updated_real_test.jpg",
+                         "lastUpdate":  "2026-02-01T12:00:00Z"
+                     }
+}

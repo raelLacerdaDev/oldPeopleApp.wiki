@@ -1,0 +1,29 @@
+﻿{
+    "timestamp":  "2026-06-15T17:41:35.4532348-03:00",
+    "method":  "POST",
+    "uri":  "http://localhost:8080/memories",
+    "requestBody":  {
+                        "creationDate":  "2027-01-01T10:00:00Z",
+                        "objectPhotoPath":  "s3://my-bucket/memories/photo_future_real_test.jpg",
+                        "localPhotoPath":  "/data/local/memories/photo_future_real_test.jpg",
+                        "lastUpdate":  "2027-01-01T10:00:00Z"
+                    },
+    "statusCode":  422,
+    "responseBodyRaw":  "{\"timestamp\":\"2026-06-15T20:41:35.475748400Z\",\"status\":422,\"error\":\"Invalid data\",\"path\":\"/memories\",\"errors\":[{\"fieldName\":\"lastUpdate\",\"message\":\"Last update date cannot be in the future\"},{\"fieldName\":\"creationDate\",\"message\":\"Creation date cannot be in the future\"}]}",
+    "responseBody":  {
+                         "timestamp":  "2026-06-15T20:41:35.475748400Z",
+                         "status":  422,
+                         "error":  "Invalid data",
+                         "path":  "/memories",
+                         "errors":  [
+                                        {
+                                            "fieldName":  "lastUpdate",
+                                            "message":  "Last update date cannot be in the future"
+                                        },
+                                        {
+                                            "fieldName":  "creationDate",
+                                            "message":  "Creation date cannot be in the future"
+                                        }
+                                    ]
+                     }
+}
