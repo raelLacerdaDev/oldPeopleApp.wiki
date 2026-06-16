@@ -1,49 +1,19 @@
-# Modelagem de Teste Web — Tabela de Decisão
-### Interface
+# Modelagem de Teste Mobile — Particionamento de Equivalência
+Componente Analisado: Elementos de Texto da Interface (Títulos, Instruções e Botões).
 
-Tela: Principal / Gestão de Registros de Memória
+Foco do Teste: Garantir que o aplicativo cumpre os requisitos de acessibilidade visual para idosos (RNF02 - Fonte mínima de 18pt) e clareza cognitiva (RNF05 - Mensagens simples com menos de 20 palavras e sem jargões técnicos).
+### Partições de Equivalência — Tamanho da Fonte (Acessibilidade)
 
-Funcionalidade: Categorização e Filtro de Itens 
+Índice | Partição Analisada | Estado da Interface | Comportamento Esperado
+-- | -- | -- | --
+P1 | Texto Válido / Acessível | Elementos de texto renderizados com tamanho $\ge$ 18pt | Interface aprovada para leitura do idoso
+P2 | Texto Inválido / Inacessível | Elementos de texto renderizados com tamanho < 18pt | Interface reprovada (Falha de acessibilidade)
 
-### Tabela de Decisão
+## Casos de Teste Derivados
+### CT01 — Validação de Acessibilidade Visual:
 
-Condição / Regra | CT01 | CT02 | CT03 | CT04
--- | -- | -- | -- | --
-R1 — Nome da categoria preenchido | S | N | S | S
-R2 — Filtro acionado com termo existente | N | N | S | N
-R3 — Filtro acionado com termo inexistente | N | N | N | S
-Resultado esperado | Categoria cadastrada | Nome obrigatório | Itens filtrados | Nenhum item encontrado
+Ação: Validar as propriedades do botão principal "Object Photo".
 
-Legenda: S = Sim | N = Não
-
-### CT01 — Validação da Regra R1
-Campo | Valor
--- | --
-Categoria | Remédios
-Filtro Busca | (vazio)
+Resultado esperado: O tamanho da fonte do elemento deve ser igual ou superior a 18pt.
 
 Resultado esperado: Categoria cadastrada com sucesso.
-
-### CT02 — Validação da Regra R1
-Campo | Valor
--- | --
-Categoria | (vazio)
-Filtro Busca | (vazio)
-
-Resultado esperado: Nome obrigatório.
-
-### CT03 — Validação da Regra R2
-Campo | Valor
--- | --
-Categoria | Chaves
-Filtro Busca | Chaves
-
-Resultado esperado: Itens filtrados com sucesso.
-
-### CT04 — Validação da Regra R3
-Campo | Valor
--- | --
-Categoria | Chaves
-Filtro Busca | Carteira
-
-Resultado esperado: Nenhum item encontrado.
