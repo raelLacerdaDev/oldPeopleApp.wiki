@@ -1,29 +1,18 @@
-URL do Teste Local: `http://localhost:8080/registros/reg_12345`
+URL do Teste Local: `GET http://localhost:8080/memories`
 
-### Configuração dos Casos de Teste na aba "Tests"
+## Scripts de Validação (Aba Tests do Postman)
 ```JavaScript
-// Validar primeira etapa da exclusão
-if (pm.response.code === 200 && pm.response.json().estado === "aguardando_confirmacao") {
-    pm.test("Status deve ser 200 - Tela de Confirmação Ativa", function () {
-        pm.response.to.have.status(200);
-    });
-}
+pm.test("Status code deve ser 200 OK", function () {
+    pm.response.to.have.status(200);
+});
 
-// Validar exclusão definitiva (Segunda confirmação)
-if (pm.response.code === 200 && pm.response.json().estado === "excluido") {
-    pm.test("Status deve ser 200 - Registro Apagado Definitivamente", function () {
-        pm.response.to.have.status(200);
-    });
-}
+pm.test("Validar se o retorno eh um array de objetos", function () {
+    var json = pm.response.json();
+    pm.expect(json).to.be.an('array');
+});
 
-// Validar erro de registro inexistente (404)
-if (pm.response.code === 404) {
-    pm.test("Status deve ser 404 Not Found", function () {
-        pm.response.to.have.status(404);
-    });
-    pm.test("Validar mensagem de erro de exclusão", function () {
-        var json = pm.response.json();
-        pm.expect(json.mensagem).to.eql("O registro solicitado não existe ou já foi apagado.");
-    });
-}
+pm.test("Validar se a lista contem registros populados", function () {
+    var json = pm.response.json();
+    pm.expect(json.length).to.be.above(0);
+});
 ```
