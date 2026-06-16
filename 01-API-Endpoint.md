@@ -1,5 +1,5 @@
 # Endpoint
-GET /memories/{id}
+`GET /memories/{id}`
 
 Descrição: Retorna o registro de imagem e metadados de tempo de uma memória específica utilizando o ID.
 
