@@ -14,4 +14,4 @@ Ação Esperada: | Aprovar Exibição | Reprovar Build
 ## Cenário de Teste Derivado
 ### Cenário de Teste — Validação de Mensagem Amigável: * Ação: Varrer a tela principal em busca de componentes de texto.
 
-Resultado esperado: As strings devem respeitar a Regra 1 (texto limpo e curto), garantindo que um idoso compreenda o aplicativo sem barreiras tecnológicas.
+Resultado esperado: As strings devem respeitar a Regra, garantindo que um idoso compreenda o aplicativo sem barreiras tecnológicas.
