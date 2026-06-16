@@ -1,48 +1,37 @@
 # Endpoint
-`Método: POST`
+GET /memories/{id}
 
-`Caminho: /registros`
+Descrição: Retorna o registro de imagem e metadados de tempo de uma memória específica utilizando o ID.
 
-Descrição
-Responsável por salvar o par sequencial de fotos (Objeto + Local) no banco de dados local do dispositivo móvel do idoso/cuidador.
+### Requisição
+Path Variables:
+id (Long): Identificador único da memória.
 
-Requisição
-Headers: Content-Type: application/json
-
-```json
+### Respostas Esperadas
+**200 OK (Sucesso):**
+```JSON
 {
-  "categoria": "string",
-  "fotoObjeto": "string (base64)",
-  "fotoLocal": "string (base64)"
+  "id": 1,
+  "photoUrl": "https://storage.googleapis.com/elderlyapi/photo_01.jpg",
+  "creationDate": "2026-06-05T14:42:44.160Z",
+  "lastUpdate": "2026-06-05T14:42:44.160Z"
 }
 ```
-
-```json
-{
-  "status": "sucesso",
-  "mensagem": "Registro salvo com sucesso",
-  "dados": {
-    "idRegistro": "reg_98765",
-    "timestamp": "2026-06-01T20:30:00Z"
-  }
-}
-``` 
-**201 Created — Registro salvo com sucesso**
-
+**400 Bad Request — Formato de ID inválido**
 ```JSON
 {
   "status": "erro",
-  "mensagem": "A foto do objeto é obrigatória",
-  "codigoErro": "FOTO_OBJETO_AUSENTE"
+  "mensagem": "Formato de ID inválido",
+  "codigoErro": "ID_INVALIDO",
+  "timestamp": "2026-06-16T14:00:00Z"
 }
 ```
-**400 Bad Request — Erro de validação (Foto do Objeto Ausente)**
-
+**404 Not Found — Memória não encontrada**
 ```JSON
 {
-  "status": "erro", 
-   "mensagem": "A foto do local é obrigatória",
-  "codigoErro": "FOTO_LOCAL_AUSENTE"
+  "status": "erro",
+  "mensagem": "Memória não encontrada",
+  "codigoErro": "MEMORIA_NAO_ENCONTRADA",
+  "timestamp": "2026-06-16T14:00:00Z"
 }
 ```
-**400 Bad Request — Erro de validação (Foto do Local Ausente)**
