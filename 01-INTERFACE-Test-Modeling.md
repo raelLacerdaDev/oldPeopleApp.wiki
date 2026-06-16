@@ -14,4 +14,4 @@ P2 | Texto Inválido / Inacessível | Elementos de texto renderizados com tamanh
 
 Ação: Validar as propriedades do botão principal "Object Photo".
 
-Resultado esperado: O tamanho da fonte do elemento deve ser igual ou superior a 18pt.
+**Resultado esperado: O tamanho da fonte do elemento deve ser igual ou superior a 18pt.**
