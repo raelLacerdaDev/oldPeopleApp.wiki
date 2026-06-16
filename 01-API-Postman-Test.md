@@ -17,7 +17,7 @@ pm.test("Mensagem de erro de formato", function () {
 ```
 
 ### Caso de Teste 02 — Memória não encontrada
-URL: `GET http://localhost:8080/memories/9999`
+URL: `GET http://localhost:8080/memories/999`
 
 Testes (Postman - Tests)
 
