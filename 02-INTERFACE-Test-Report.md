@@ -3,7 +3,7 @@ Contexto da Execução
 
 Ferramenta de Automação: Robot Framework + AppiumLibrary
 
-Objetivo: Validar se os textos da interface seguem a Regra 1 da Tabela de Decisão — sem jargões técnicos (como "Database", "Syncing") e com foco em linguagem simples para idosos (RNF05).
+Objetivo: Validar se os textos da interface seguem a Regra 1 da Tabela de Decisão, sem jargões técnicos (como "Database", "Syncing") e com foco em linguagem simples para idosos (RNF05).
 
 Data da Execução: 16/06/2026
 
