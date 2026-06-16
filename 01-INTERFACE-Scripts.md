@@ -1,4 +1,4 @@
-### Suíte de Teste — filtro.robot
+### Suíte de Teste 
 ```Robot Framework
 *** Settings ***
 Library           AppiumLibrary
