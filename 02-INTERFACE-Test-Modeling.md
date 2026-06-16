@@ -1,26 +1,17 @@
-# Interface
-Tela: Janela de Diálogo / Fluxo de Exclusão
+# Modelagem de Teste Mobile — Tabela de Decisão
 
-Funcionalidade: Exclusão com Dupla Confirmação (RF06)
+Componente Analisado: Elementos de Texto e Mensagens na Interface.
 
-## Partições de Equivalência
-Índice | Partição | Descrição | Resultado Esperado
--- | -- | -- | --
-P1 | Confirmação Direta | Clicar em "Sim" no diálogo de confirmação | Registro deletado com sucesso
-P2 | Cancelamento | Clicar em "Não" no diálogo de confirmação | Operação cancelada e registro mantido
+Foco do Teste: Validar se o aplicativo cumpre as regras de clareza cognitiva da RNF05 (Linguagem simples, sem jargões de programação como "Database" ou "Sync", e limite máximo de 20 palavras por instrução).
 
-## Casos de Teste Derivados
+## Tabela de Decisão para Validação de Mensagens
+Condição | Regra 1 (Caminho Feliz) | Regra 2 (Falha de Requisito)
+-- | -- | --
+C1: O texto possui termos técnicos ocultos? | Não | Sim
+C2: O comprimento do texto é menor ou igual a 20 palavras? | Sim | Não
+Ação Esperada: | Aprovar Exibição | Reprovar Build
 
-### CT01 — Validação da Partição P1
-Campo | Valor
--- | --
-Botão Clicado | Confirmar (Sim)
+## Cenário de Teste Derivado
+### Cenário de Teste — Validação de Mensagem Amigável: * Ação: Varrer a tela principal em busca de componentes de texto.
 
-Resultado esperado: Registro excluído com sucesso.
-
-## CT02 — Validação da Partição P2
-Campo | Valor
--- | --
-Botão Clicado | Cancelar (Não)
-
-Resultado esperado: Exclusão cancelada.
+Resultado esperado: As strings devem respeitar a Regra 1 (texto limpo e curto), garantindo que um idoso compreenda o aplicativo sem barreiras tecnológicas.
