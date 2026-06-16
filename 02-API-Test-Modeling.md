@@ -13,8 +13,8 @@ L2 | Limite Mínimo de Dados | Banco de dados populado com os registros iniciais
 ## Casos de teste derivados
 ### CT04 — Limite L1: Banco Vazio
 
-## Resultado esperado: Lista vazia [] com status 200 OK.
+**Resultado esperado: Lista vazia [] com status 200 OK.**
 
 ### CT05 — Limite L2: Banco Populado (Cenário Real com 25 registros)
 
-Resultado esperado: Lista contendo todos os 25 objetos de fotos mapeados com status 200 OK.
+**Resultado esperado: Lista contendo todos os 25 objetos de fotos mapeados com status 200 OK.**
