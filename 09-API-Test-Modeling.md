@@ -1,4 +1,4 @@
-# Modelagem de Teste de API — Cadastro de Memória com Caminho de Foto Duplicado 
+# Modelagem de Teste de API — Tabela de Decisão 
 
 ### Endpoint
 
