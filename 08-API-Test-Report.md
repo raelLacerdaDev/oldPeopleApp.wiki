@@ -50,7 +50,9 @@ Response Body obtido no Postman (amostra dos 3 primeiros itens):
 ]
 ```
 
-Evidência: *(a ser anexada após execução manual no Postman)*
+Evidência: 
+<img width="1086" height="793" alt="WhatsApp Image 2026-06-18 at 4 06 31 PM" src="https://github.com/user-attachments/assets/f3595418-893f-43fb-8c31-bfed6a3381e6" />
+
 
 ## Conclusão
 Os testes para o fluxo de listagem de memórias por última atualização (GET /memories/last-update) foram executados com sucesso no ambiente local. A ordenação retornada pela API coincidiu exatamente com a regra de negócio esperada (lastUpdate decrescente).
