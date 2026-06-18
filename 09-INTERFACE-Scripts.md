@@ -1,3 +1,4 @@
+```robotframework
 *** Settings ***
 Library           AppiumLibrary
 
@@ -66,3 +67,4 @@ Dado que existe ao menos uma memoria salva
     # Pre-condicao de massa de dados: o dispositivo de teste deve possuir
     # ao menos um registro previamente cadastrado antes da execucao da suite.
     No Operation
+```
