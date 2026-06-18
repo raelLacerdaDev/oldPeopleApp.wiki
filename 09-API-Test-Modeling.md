@@ -1,16 +1,11 @@
-# CT-05 — Cadastro de Memória com Caminho de Foto Duplicado (Violação de Unicidade)
+# Modelagem de Teste de API — Cadastro de Memória com Caminho de Foto Duplicado 
 
----
-
-## 1. Endpoint
+### Endpoint
 
 - **Método**: `POST`
 - **Caminho**: `/memories`
 
----
-
 ### Contexto do Teste
-
 Endpoint responsável por salvar uma nova memória afetiva no banco de dados. Os
 campos `objectPhotoPath` e `localPhotoPath` possuem restrição de unicidade a nível de banco de
 dados (`@Column(unique = true)` na entidade `Memory`). Quando uma requisição tenta inserir um
@@ -18,9 +13,11 @@ caminho que já existe, o banco rejeita a operação com uma exceção de integr
 (`DataIntegrityViolationException`), que é capturada pelo `ControllerExceptionHandler` e
 transformada em uma resposta `400 Bad Request`.
 
+
 > A técnica de **Tabela de Decisão** é adequada aqui porque o resultado do `POST /memories` depende
 > da combinação de duas condições independentes de unicidade no banco de dados: se `objectPhotoPath`
 > já existe e se `localPhotoPath` já existe. Cada combinação produz um resultado distinto.
+
 
 ### Tabela de Decisão — Fluxo de Cadastro com Restrição de Unicidade
 
@@ -32,12 +29,6 @@ Condição / Regra | R1 (Sucesso) | R2 (`objectPhotoPath` duplicado) | R3 (`loca
 **C4: Datas válidas (`@PastOrPresent`)?** | Sim | Sim | Sim
 **Resultado Esperado (HTTP)** | `201 Created` | `400 Bad Request` | `400 Bad Request`
 **Handler acionado** | `MemoryService.createMemory` | `DataIntegrityViolationException` | `DataIntegrityViolationException`
-
-> **Nota**: Já que o banco rejeita a constraint na primeira coluna duplicada encontrada durante
-> o `INSERT`, as regras R2 e R3 produzem o mesmo status code e estrutura de resposta. Para este
-> documento, o caso de teste executável cobre a R2 (duplicação de `objectPhotoPath`), que é
-> suficiente para exercitar e validar o handler, uma vez que ambas as colunas compartilham a
-> mesma anotação (`@Column(unique = true)`) e o mesmo mecanismo de rejeição.
 
 ### Caso de Teste Derivado
 
