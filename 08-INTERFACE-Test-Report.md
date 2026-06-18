@@ -19,6 +19,9 @@
 ## 📎 Evidências e Artefatos
 Os artefatos detalhados da execução (incluindo a screenshot capturada via `Capture Page Screenshot`, embutida no `log.html`) foram gerados pelo Robot Framework e estão versionados no repositório principal da aplicação em `tests/robot/results_ct08/`:
 
-* `tests/robot/results_ct08/report.html`
-* `tests/robot/results_ct08/log.html`
-* `tests/robot/results_ct08/output.xml`
+
+[log.html](https://github.com/user-attachments/files/29112818/log.html)
+
+[output.xml](https://github.com/user-attachments/files/29112819/output.xml)
+
+[report.html](https://github.com/user-attachments/files/29112820/report.html)
