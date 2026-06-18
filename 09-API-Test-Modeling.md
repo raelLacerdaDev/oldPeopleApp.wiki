@@ -6,17 +6,9 @@
 - **Caminho**: `/memories`
 
 ### Contexto do Teste
-Endpoint responsável por salvar uma nova memória afetiva no banco de dados. Os
-campos `objectPhotoPath` e `localPhotoPath` possuem restrição de unicidade a nível de banco de
-dados (`@Column(unique = true)` na entidade `Memory`). Quando uma requisição tenta inserir um
-caminho que já existe, o banco rejeita a operação com uma exceção de integridade
-(`DataIntegrityViolationException`), que é capturada pelo `ControllerExceptionHandler` e
-transformada em uma resposta `400 Bad Request`.
-
-
-> A técnica de **Tabela de Decisão** é adequada aqui porque o resultado do `POST /memories` depende
-> da combinação de duas condições independentes de unicidade no banco de dados: se `objectPhotoPath`
-> já existe e se `localPhotoPath` já existe. Cada combinação produz um resultado distinto.
+A técnica de **Tabela de Decisão** é adequada aqui porque o resultado do `POST /memories` depende
+da combinação de duas condições independentes de unicidade no banco de dados: se `objectPhotoPath`
+já existe e se `localPhotoPath` já existe. Cada combinação produz um resultado distinto.
 
 
 ### Tabela de Decisão — Fluxo de Cadastro com Restrição de Unicidade
