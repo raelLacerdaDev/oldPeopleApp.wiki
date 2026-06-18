@@ -21,5 +21,7 @@
 Os artefatos detalhados da execução (incluindo a screenshot capturada via `Capture Page Screenshot`, embutida no `log.html`) foram gerados pelo Robot Framework e estão versionados no repositório principal da aplicação em `tests/robot/results_ct07/`:
 
 [output.xml](https://github.com/user-attachments/files/29112761/output.xml)
+
 [report.html](https://github.com/user-attachments/files/29112762/report.html)
+
 [log.html](https://github.com/user-attachments/files/29112763/log.html)
