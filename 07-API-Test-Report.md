@@ -50,7 +50,8 @@ Response Body obtido no Postman (amostra dos 3 primeiros itens):
 ]
 ```
 
-Evidência: *(a ser anexada após execução manual no Postman)*
+Evidência: 
+<img width="1094" height="808" alt="WhatsApp Image 2026-06-18 at 4 02 28 PM" src="https://github.com/user-attachments/assets/1c744af2-65e7-4b28-b2e1-3b0931b4d544" />
 
 ## Conclusão
 Os testes para o fluxo de listagem de memórias em ordem decrescente (GET /memories/desc) foram executados com sucesso no ambiente local. A ordenação retornada pela API coincidiu exatamente com a regra de negócio esperada (creationDate decrescente).
