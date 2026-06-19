@@ -76,7 +76,7 @@ fun isCreationDateBeforeOrEqualLastUpdate(): Boolean {
 Alternativamente, a validação pode ser inserida no `MemoryService`, lançando uma exceção de negócio
 antes da chamada ao repositório.
 
-## Comparativo com Defeito Encontrado no Documento 04
+## Comparativo com Defeito Encontrado no Teste de API 04
 
 Este defeito tem natureza semelhante ao bug identificado no `PUT /memories/{id}` (documento 04):
 ambos revelam que a camada de validação da API não cobre integralmente os invariantes de negócio
