@@ -43,3 +43,5 @@ Corpo da resposta retornado pela API informando que o ID solicitado para exclus√
   "title": "Resource Not Found",
   "timestamp": 1781531720450
 }
+````
+<img width="1000" height="500" alt="teste_06" src="https://github.com/user-attachments/assets/1d668ea4-761f-4f7f-bae4-86cfbe6d59d3" />
