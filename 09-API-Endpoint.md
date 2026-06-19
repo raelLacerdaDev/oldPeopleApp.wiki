@@ -17,57 +17,53 @@ existir: um objeto não pode ter sido atualizado antes de ter sido criado.
 #### Headers
 - `Content-Type: application/json`
 
-#### Body (Request) — Cenário CT-06 (creationDate posterior ao lastUpdate)
-
-`creationDate` é **1º de junho de 2026** e `lastUpdate` é **1º de janeiro de 2026**: o registro
-afirma que a memória foi *criada* cinco meses *depois* de ter sido *atualizada pela última vez* —
-logicamente impossível.
-
+#### Body (Request) — Cenário CT-05 (`objectPhotoPath` já cadastrado no banco)
 ```json
 {
-  "creationDate": "2026-06-01T10:00:00Z",
-  "objectPhotoPath": "s3://my-bucket/memories/photo_ct06_test.jpg",
-  "localPhotoPath": "/data/local/memories/photo_ct06_test.jpg",
-  "lastUpdate": "2026-01-01T00:00:00Z"
+  "creationDate": "2026-05-10T08:00:00Z",
+  "objectPhotoPath": "s3://my-bucket/memories/photo_01.jpg",
+  "localPhotoPath": "/data/local/memories/photo_ct05_novo.jpg",
+  "lastUpdate": "2026-05-10T08:00:00Z"
 }
 ```
 
----
+> `s3://my-bucket/memories/photo_01.jpg` é o `objectPhotoPath` do registro de `id = 1`,
+> semeado pelo `import.sql`. Qualquer tentativa de reutilizá-lo viola a constraint `UNIQUE`.
 
 ## Respostas
 
-### 422 Unprocessable Entity — Resultado esperado (regra de negócio)
-A API deveria rejeitar a requisição com uma mensagem de validação cruzada, informando que
-`creationDate` não pode ser posterior a `lastUpdate`.
-
-**Body (Response esperado):**
+#### 201 Created — Cadastro bem-sucedido (cenário de referência, não aplicável a este CT)
 ```json
 {
-  "timestamp": "2026-06-18T10:00:00.000000000Z",
-  "status": 422,
-  "error": "Invalid data",
-  "path": "/memories",
-  "errors": [
-    {
-      "fieldName": "creationDate",
-      "message": "Creation date cannot be after last update date"
-    }
-  ]
+  "id": 27,
+  "creationDate": "2026-05-10T08:00:00Z",
+  "objectPhotoPath": "s3://my-bucket/memories/photo_ct05_novo.jpg",
+  "localPhotoPath": "/data/local/memories/photo_ct05_novo.jpg",
+  "lastUpdate": "2026-05-10T08:00:00Z"
 }
 ```
 
-### 201 Created — Resultado obtido (defeito confirmado)
-A API **aceita** o cadastro e persiste o registro inconsistente no banco, pois nenhuma validação
-cruzada existe no `MemoryDto` nem na camada de serviço. O corpo de resposta retorna os dados
-exatamente como enviados, incluindo a inconsistência temporal.
+#### 400 Bad Request — Violação de unicidade (caminho de foto já cadastrado)
+Retornado quando `objectPhotoPath` ou `localPhotoPath` já existe no banco de dados.
+A exceção `DataIntegrityViolationException` do Spring Data JPA é interceptada pelo
+`ControllerExceptionHandler`, que retorna um `ProblemDetail` com status 400.
 
-**Body (Response obtido):**
+**Body (Response):**
 ```json
 {
-  "id": 26,
-  "creationDate": "2026-06-01T10:00:00Z",
-  "objectPhotoPath": "s3://my-bucket/memories/photo_ct06_test.jpg",
-  "localPhotoPath": "/data/local/memories/photo_ct06_test.jpg",
-  "lastUpdate": "2026-01-01T00:00:00Z"
+  "type": "about:blank",
+  "title": "Database Integrity Violation",
+  "status": 400,
+  "detail": "Database Integrity Violation: This resource cannot be deleted because it is in use.",
+  "instance": "/memories",
+  "timestamp": 1750247612000
 }
 ```
+
+> **Defeito identificado — mensagem de erro incorreta**: O corpo de resposta retorna a mensagem
+> `"This resource cannot be deleted because it is in use."`, que descreve um cenário de
+> **exclusão**, não de **criação**. O handler `dataIntegrityViolationHandler` foi escrito com
+> foco no contexto de `DELETE` e reutilizado sem adaptação para violações de `INSERT`. A
+> mensagem correta deveria ser algo como `"A memory with this photo path already exists."`.
+> Esse comportamento é um defeito de mensageria, análogo ao bug de `creationDate` documentado
+> no relatório 04.
