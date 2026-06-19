@@ -23,7 +23,8 @@ Caso de Teste | Endpoint | Entrada | Resultado Esperado | Resultado Obtido | Sta
 - **Resultado esperado**: `400 Bad Request`
 - **URL executada**: `POST http://localhost:8080/memories`
 - **Evidência**:
-(IMAGEM IMG01.jpeg)
+<img width="1092" height="856" alt="IMG01" src="https://github.com/user-attachments/assets/df512dfb-f1fd-49df-a17b-26fbc0b8f425" />
+
 
 **Payload enviado**:
 ```json
