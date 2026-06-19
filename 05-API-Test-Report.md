@@ -188,5 +188,5 @@ Abaixo está o corpo da resposta real retornado pela API após a execução bem-
     }
 ]
 ```
-<img width="800" height="500" alt="teste_5" src="https://github.com/user-attachments/assets/c874e613-72d6-4504-aad5-aa00c824c099" />
+<img width="480" height="300" alt="teste_5" src="https://github.com/user-attachments/assets/c874e613-72d6-4504-aad5-aa00c824c099" />
 
