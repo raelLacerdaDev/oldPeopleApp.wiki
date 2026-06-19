@@ -187,3 +187,5 @@ Abaixo está o corpo da resposta real retornado pela API após a execução bem-
         "lastUpdate": "2026-01-25T15:35:00Z"
     }
 ]
+<img width="1678" height="967" alt="teste_5" src="https://github.com/user-attachments/assets/c874e613-72d6-4504-aad5-aa00c824c099" />
+
