@@ -1,4 +1,4 @@
-# Documentação do Endpoint — Cadastro de Memória com `creationDate` Posterior ao `lastUpdate`
+# Documentação do Endpoint — Cadastro de Memória com Caminho de Foto Duplicado
 
 
 ## Método e Caminho
