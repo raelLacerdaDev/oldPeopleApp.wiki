@@ -5,7 +5,7 @@ Os cinco conjuntos de teste de interface já existentes cobrem: acessibilidade v
 
 ---
 
-## CT06 — Particionamento de Equivalência: Bloqueio de Avanço sem Foto Capturada
+## Caso de Teste 01 — Particionamento de Equivalência: Bloqueio de Avanço sem Foto Capturada
 
 **Componente Analisado:** Tela de Captura (Passo 1 — `OBJECT_PHOTO`).
 
